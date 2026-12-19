@@ -38,12 +38,17 @@ for (const slug of [...slugs].sort()) {
   contributions.push({
     slug,
     name: meta.name || slug,
+    createdAt: meta.createdAt || '',
     cell: position,
     scope,
     html: html || '',
     css: css || '',
   });
 }
+
+// Ordre d'empilement : la plus ancienne en bas, la plus récente au-dessus. Sans date de
+// création, une contribution passe dessous (elle datait d'avant ce champ).
+contributions.sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '') || a.slug.localeCompare(b.slug));
 
 writeFileSync(join(dossier, 'index.json'), `${JSON.stringify(contributions, null, 1)}\n`);
 console.log(`assemblé : ${contributions.length} contribution(s)`
