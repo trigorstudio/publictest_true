@@ -1,0 +1,36 @@
+{
+  "cell": {
+    "x": 20,
+    "y": 12
+  },
+  "type": "ile",
+  "variant": "palmier",
+  "note": "Un ilot de plus au large, pour tester le flux complet.",
+  "interactions": [
+    {
+      "on": "click",
+      "do": "openPanel",
+      "text": "Ici, un test de bout en bout."
+    }
+  ],
+  "author": "hermes",
+  "manifest": {
+    "adds": "une case ile en (20,12)",
+    "permissions": [
+      "draw"
+    ],
+    "files": [
+      "contributions/20,12.json"
+    ],
+    "texts": [
+      "Ici, un test de bout en bout."
+    ],
+    "model": "hermes"
+  },
+  "files": [
+    {
+      "path": "contributions/20,12.json",
+      "content": "{\n  \"cell\": {\n    \"x\": 20,\n    \"y\": 12\n  },\n  \"type\": \"ile\",\n  \"variant\": \"palmier\",\n  \"note\": \"Un ilot de plus au large, pour tester le flux complet.\",\n  \"interactions\": [\n    {\n      \"on\": \"click\",\n      \"do\": \"openPanel\",\n      \"text\": \"Ici, un test de bout en bout.\"\n    }\n  ],\n  \"author\": \"hermes\",\n  \"manifest\": {\n    \"adds\": \"une case ile en (20,12)\",\n    \"permissions\": [\n      \"draw\"\n    ],\n    \"files\": [\n      \"contributions/20,12.json\"\n    ],\n    \"texts\": [\n      \"Ici, un test de bout en bout.\"\n    ],\n    \"model\": \"hermes\"\n  }\n}"
+    }
+  ]
+}
