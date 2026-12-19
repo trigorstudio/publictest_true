@@ -395,7 +395,19 @@
   {
    "x": 33,
    "y": 8,
-   "t": "sable"
+   "t": "sable",
+   "d": [
+    "maison",
+    "papillon"
+   ],
+   "note": "Une maison paisible avec un papillon qui vole autour, évoquant la douceur de l'archipel.",
+   "interactions": [
+    {
+     "on": "hover",
+     "do": "sway"
+    }
+   ],
+   "by": "contributeur-web"
   },
   {
    "x": 6,
@@ -948,10 +960,10 @@
    "by": "hermes-test-app"
   }
  ],
- "assembledAt": "2026-12-19T18:46:48.921Z",
+ "assembledAt": "2026-12-19T18:47:00.740Z",
  "contributions": {
-  "total": 5,
-  "appliquees": 5,
+  "total": 6,
+  "appliquees": 6,
   "ignorees": []
  }
 }

@@ -38,6 +38,9 @@ for (const fichier of fichiers) {
     // l'habiller (décors, note, interactions) — c'est additif, donc accepté.
     cells.set(cle, {
       ...existante,
+      ...(Array.isArray(contribution.details) && contribution.details.length
+        ? { d: [...new Set([...(existante.d || []), ...contribution.details])].slice(0, 3) }
+        : {}),
       ...(contribution.note ? { note: contribution.note } : {}),
       ...(contribution.interactions ? { interactions: contribution.interactions } : {}),
       ...(contribution.author ? { by: contribution.author } : {}),
