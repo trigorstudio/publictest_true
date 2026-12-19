@@ -61,15 +61,10 @@ for (const slug of [...slugs].sort()) {
   }
 }
 
-const monde = {
-  ...base,
-  assembledAt: new Date().toISOString(),
-  contributions: { total: contributions.length, ignorees },
-  cells: [...cells.values()].sort((a, b) => (a.y - b.y) || (a.x - b.x)),
-};
-
-writeFileSync(join(racine, 'world.json'), `${JSON.stringify(monde, null, 1)}\n`);
+// Plus de grille : la page est noire et les contributions vivent dessus.
+// Seul index.json est publié (liste des contributions à injecter).
 writeFileSync(join(dossier, 'index.json'), `${JSON.stringify(contributions, null, 1)}\n`);
-console.log(`assemblé : ${contributions.length} contribution(s), ${monde.cells.length} cases`
+const monde = { total: contributions.length, ignorees };
+console.log(`assemblé : ${contributions.length} contribution(s)`
   + (ignorees.length ? `, ${ignorees.length} ignorée(s)` : ''));
 ignorees.forEach((i) => console.log('  ignorée :', i));
