@@ -1,16 +1,11 @@
-// Assemble le monde : terrain de base + contributions libres (HTML/CSS).
-// Une contribution = <slug>.css et/ou <slug>.html, plus <slug>.json (optionnel :
-// {x, y, scope:"cell"|"world", name, terrain}). Produit world.json (terrain) et
-// contributions/index.json (ce que la page injecte).
+// Assemble les contributions : lit chaque <slug>.html / .css / .json et publie
+// contributions/index.json — la seule liste que la page noire injecte.
+// Plus de grille ni de terrain : la page est vide, ce sont les contributions qui la remplissent.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const racine = new URL('..', import.meta.url).pathname;
-const base = JSON.parse(readFileSync(join(racine, 'world.base.json'), 'utf8'));
 const dossier = join(racine, 'contributions');
-
-const cells = new Map();
-for (const c of base.cells || []) cells.set(`${c.x},${c.y}`, { ...c });
 
 const slugs = new Set();
 for (const f of readdirSync(dossier)) {
@@ -27,7 +22,7 @@ for (const slug of [...slugs].sort()) {
   };
   const css = lire('css');
   const html = lire('html');
-  if (!css && !html) continue;                    // JSON seul : simple métadonnée de case
+  if (!css && !html) continue;                     // JSON seul : pas un décor
 
   let meta = {};
   const brut = lire('json');
@@ -36,9 +31,7 @@ for (const slug of [...slugs].sort()) {
   }
   const position = meta.cell
     || (Number.isInteger(meta.x) && Number.isInteger(meta.y) ? { x: meta.x, y: meta.y } : null);
-
-  // Une contribution qui se dimensionne en vw/vh ou se fixe à l'écran ne peut pas vivre
-  // dans une case de 22 px : on la traite d'office comme une contribution « monde ».
+  // Un décor qui se dimensionne en vw/vh ou se fixe à l'écran occupe tout : il est « monde ».
   const pleinEcran = /100vw|100vh|position\s*:\s*fixed/i.test(css || '');
   const scope = (meta.scope === 'world' || pleinEcran) ? 'world' : 'cell';
 
@@ -46,25 +39,13 @@ for (const slug of [...slugs].sort()) {
     slug,
     name: meta.name || slug,
     cell: position,
-    // « world » : l'élément peut se promener sur toute la carte, pas rester sur sa case
     scope,
     html: html || '',
     css: css || '',
   });
-
-  if (position) {
-    const cle = `${position.x},${position.y}`;
-    const existante = cells.get(cle);
-    cells.set(cle, existante
-      ? { ...existante, occupied: true, by: slug }
-      : { x: position.x, y: position.y, t: meta.terrain || 'ile', occupied: true, by: slug });
-  }
 }
 
-// Plus de grille : la page est noire et les contributions vivent dessus.
-// Seul index.json est publié (liste des contributions à injecter).
 writeFileSync(join(dossier, 'index.json'), `${JSON.stringify(contributions, null, 1)}\n`);
-const monde = { total: contributions.length, ignorees };
 console.log(`assemblé : ${contributions.length} contribution(s)`
   + (ignorees.length ? `, ${ignorees.length} ignorée(s)` : ''));
 ignorees.forEach((i) => console.log('  ignorée :', i));
