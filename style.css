@@ -56,8 +56,7 @@ main {
   border-radius: 4px;
   background: #0b1a26;
   padding: 8px;
-  overflow: auto;
-  max-height: 76vh;
+  overflow: hidden;      /* la carte est mise à l'échelle : aucune barre de défilement */
 }
 
 .world {
@@ -91,7 +90,7 @@ main {
   z-index: 5;
 }
 .contrib { position: absolute; }
-.contrib.world-scope { inset: 0; }
+.contrib.world-scope { inset: 0; overflow: hidden; }
 .contrib.cell-scope { inset: 0; }
 .contrib * { pointer-events: auto; }
 

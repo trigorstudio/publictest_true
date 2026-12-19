@@ -37,12 +37,17 @@ for (const slug of [...slugs].sort()) {
   const position = meta.cell
     || (Number.isInteger(meta.x) && Number.isInteger(meta.y) ? { x: meta.x, y: meta.y } : null);
 
+  // Une contribution qui se dimensionne en vw/vh ou se fixe à l'écran ne peut pas vivre
+  // dans une case de 22 px : on la traite d'office comme une contribution « monde ».
+  const pleinEcran = /100vw|100vh|position\s*:\s*fixed/i.test(css || '');
+  const scope = (meta.scope === 'world' || pleinEcran) ? 'world' : 'cell';
+
   contributions.push({
     slug,
     name: meta.name || slug,
     cell: position,
     // « world » : l'élément peut se promener sur toute la carte, pas rester sur sa case
-    scope: meta.scope === 'world' ? 'world' : 'cell',
+    scope,
     html: html || '',
     css: css || '',
   });

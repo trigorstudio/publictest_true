@@ -104,6 +104,16 @@ function construitGrille() {
   worldEl.append(frag);
 }
 
+// Ajuste la taille des cases pour que toute la carte tienne à l'écran, sans défilement.
+function ajusteEchelle() {
+  if (!monde) return;
+  const { w, h } = monde.grid;
+  const dispoL = Math.max(240, stageEl.clientWidth - 20);
+  const dispoH = Math.max(200, window.innerHeight - 190);
+  const cote = Math.max(8, Math.min(Math.floor(dispoL / w), Math.floor(dispoH / h)));
+  document.documentElement.style.setProperty('--tuile', `${cote}px`);
+}
+
 function celluleAt(x, y) {
   return worldEl.children[y * monde.grid.w + x] || null;
 }
@@ -205,8 +215,10 @@ Promise.all([
   (data.cells || []).forEach((c) => cases.set(`${c.x},${c.y}`, { ...c, t: c.t || 'ocean' }));
   contributions = Array.isArray(contribs) ? contribs : [];
   construitGrille();
+  ajusteEchelle();
   injecteContributions();
   afficheStats();
+  window.addEventListener('resize', () => { ajusteEchelle(); });
 }).catch((err) => {
   hintEl.textContent = `Monde indisponible : ${err.message}`;
 });
