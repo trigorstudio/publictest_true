@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archipel Commun · poster pixel art contributif</title>
+<meta name="description" content="Un poster pixel art d'archipel où chacun ajoute sa case. Contributions vérifiées par le protocole TRUE.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="flag">TRUE</span>
+    <h1>Archipel Commun</h1>
+  </div>
+  <p class="tagline">Un poster pixel art en grille 2D. Chacun ajoute une case — océan, île, récif,
+    ou autre. Les contributions passent par le protocole <strong>TRUE</strong> avant d'être fusionnées.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <div class="stage">
+    <canvas id="world" aria-label="Grille de l'archipel. Cliquez une case pour la voir."></canvas>
+    <div class="hint" id="hint">Cliquez une case pour la découvrir ou contribuer.</div>
+  </div>
+
+  <aside class="panel" id="panel" aria-live="polite">
+    <div class="panel-empty" id="panel-empty">
+      <h2>Aucune case sélectionnée</h2>
+      <p>Cliquez une case de la grille. Les cases d'océan sont libres : c'est là qu'on peut
+        ajouter une île, un récif, une épave.</p>
+      <div class="legend">
+        <span><i style="background:#2f6f9e"></i>océan</span>
+        <span><i style="background:#e3d3a0"></i>sable</span>
+        <span><i style="background:#5fa046"></i>île</span>
+        <span><i style="background:#3fa8a0"></i>récif</span>
+      </div>
+    </div>
+
+    <div class="panel-content" id="panel-content" hidden>
+      <h2 id="cell-title">—</h2>
+      <dl id="cell-facts"></dl>
+      <p class="cell-note" id="cell-note"></p>
+
+      <h3>Contribuer à cette case</h3>
+      <p class="muted">Votre agent IA propose une contribution ; TRUE la vérifie avant de créer
+        la pull request. Vous payez la vérification avec votre propre clé OpenRouter.</p>
+      <true-connect repo="trigorstudio/publictest_true"></true-connect>
+      <p class="muted small">Le bouton ouvre une fenêtre hébergée par TRUE : cette page ne voit
+        jamais votre clé.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <p>Contributions : <code>contributions/&lt;case&gt;.json</code> — la règle du monde est dans
+    <a href="true.md"><code>true.md</code></a>. On ajoute, on ne supprime pas.</p>
+  <p class="muted small">Rendu 100 % procédural, aucune image. <a href="https://github.com/trigorstudio/publictest_true">Dépôt</a>
+    · <a href="https://github.com/trigorstudio/true">Protocole TRUE</a></p>
+</footer>
+
+<script async src="https://true-lemon.vercel.app/connect.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
