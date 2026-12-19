@@ -1,0 +1,87 @@
+/* lune-croissant-ciel-etoile */
+/* Ciel nocturne qui remplit toute la carte */
+.sky-scene{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 75% 12%, #1c2b58 0%, #0b1026 45%, #05070f 100%);
+}
+
+/* Champ d'étoiles répété en plusieurs couches */
+.stars{
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 12% 22%, #ffffff 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 70% 60%, #dfe9ff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 40% 80%, #ffffff 0 .8px, transparent 1.3px),
+    radial-gradient(circle at 85% 15%, #ffeec2 0 1.4px, transparent 2px);
+  background-size:190px 170px, 230px 210px, 150px 140px, 270px 250px;
+  background-repeat:repeat;
+  opacity:.9;
+  animation:twinkle 4.5s ease-in-out infinite alternate;
+}
+
+/* Halo doux derrière la lune, en haut à droite */
+.moon-halo{
+  position:absolute;
+  top:calc(12% - 30px);
+  right:calc(10% - 30px);
+  width:124px;
+  height:124px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,244,190,.30) 0%, rgba(255,244,190,.10) 45%, transparent 70%);
+  animation:moonPulse 6s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+
+/* Croissant de lune obtenu par masque radial */
+.moon{
+  position:absolute;
+  top:12%;
+  right:10%;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #fffdf0, #f6e9ae 65%, #e6cf74 100%);
+  -webkit-mask:radial-gradient(circle at 72% 34%, transparent 0 52%, #000 53%);
+  mask:radial-gradient(circle at 72% 34%, transparent 0 52%, #000 53%);
+  animation:moonPulse 6s ease-in-out infinite alternate;
+}
+
+/* Étoile filante qui traverse discrètement le ciel */
+.shooting-star{
+  position:absolute;
+  top:6%;
+  left:-15%;
+  width:110px;
+  height:2px;
+  border-radius:2px;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9));
+  transform:rotate(25deg);
+  opacity:0;
+  animation:shoot 8s linear infinite;
+  animation-delay:2s;
+}
+
+/* Scintillement des étoiles */
+@keyframes twinkle{
+  from{opacity:.55;}
+  to{opacity:1;}
+}
+
+/* Respiration lente de la lune */
+@keyframes moonPulse{
+  from{opacity:.85;}
+  to{opacity:1;}
+}
+
+/* Traversée de l'étoile filante */
+@keyframes shoot{
+  0%{left:-15%; top:6%; opacity:0;}
+  4%{opacity:1;}
+  16%{left:60%; top:42%; opacity:0;}
+  100%{left:60%; top:42%; opacity:0;}
+}
