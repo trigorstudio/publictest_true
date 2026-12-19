@@ -1,0 +1,35 @@
+/* chat-cosmonaute */
+.scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1b2a5e 0%,#0a0f2a 45%,#030616 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 25% 70%,#fff,transparent),radial-gradient(2px 2px at 40% 15%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff,transparent),radial-gradient(2px 2px at 70% 25%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 65%,#cfe0ff,transparent),radial-gradient(2px 2px at 15% 85%,#fff,transparent),radial-gradient(1.5px 1.5px at 65% 85%,#fff,transparent),radial-gradient(2px 2px at 92% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 48% 92%,#cfe0ff,transparent);background-repeat:no-repeat;opacity:.9;animation:twinkle 4s ease-in-out infinite alternate}
+.nebula{position:absolute;width:70%;height:70%;left:55%;top:60%;background:radial-gradient(circle,rgba(120,80,255,.28),transparent 70%);filter:blur(10px);animation:nebula 12s ease-in-out infinite alternate}
+.cat{position:absolute;left:50%;top:50%;width:130px;height:170px;transform:translate(-50%,-50%);animation:float 6s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.tail{position:absolute;width:50px;height:50px;right:-8px;bottom:18px;border:10px solid #e8ecf5;border-left-color:transparent;border-top-color:transparent;border-radius:50%;transform:rotate(35deg);animation:tail 3s ease-in-out infinite alternate}
+.body{position:absolute;left:30px;top:74px;width:70px;height:78px;background:linear-gradient(145deg,#fff,#cfd6e8);border-radius:32px 32px 26px 26px;box-shadow:inset -6px -6px 12px rgba(80,90,130,.25)}
+.chest{position:absolute;left:22px;top:18px;width:26px;height:20px;background:#1b2a5e;border-radius:6px;box-shadow:0 0 0 3px #9aa7c7,inset 0 0 8px #4cf}
+.arm{position:absolute;width:22px;height:46px;background:linear-gradient(#fff,#cfd6e8);border-radius:12px;top:86px}
+.arm.left{left:10px;transform:rotate(25deg)}
+.arm.right{right:10px;transform:rotate(-25deg)}
+.leg{position:absolute;width:24px;height:34px;background:linear-gradient(#fff,#cfd6e8);border-radius:12px;bottom:8px}
+.leg.left{left:34px}
+.leg.right{right:34px}
+.helmet{position:absolute;left:22px;top:0;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(180,210,255,.35) 40%,rgba(70,110,200,.25) 70%,rgba(20,30,70,.45));border:3px solid rgba(255,255,255,.85);box-shadow:0 0 18px rgba(120,180,255,.7),inset 0 0 20px rgba(120,180,255,.35);overflow:hidden}
+.head{position:absolute;left:11px;top:14px;width:58px;height:54px;background:linear-gradient(145deg,#fff,#e3e8f5);border-radius:50% 50% 48% 48%;z-index:2}
+.ear{position:absolute;width:20px;height:20px;background:#fff;top:-8px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ear.left{left:2px;transform:rotate(-10deg)}
+.ear.right{right:2px;transform:rotate(10deg)}
+.eye{position:absolute;width:8px;height:10px;background:#14213d;border-radius:50%;top:20px;animation:blink 4s infinite}
+.eye.left{left:12px}
+.eye.right{right:12px}
+.nose{position:absolute;left:50%;top:30px;width:8px;height:6px;margin-left:-4px;background:#f08aa0;border-radius:0 0 50% 50%}
+.whisker{position:absolute;width:16px;height:1.5px;background:rgba(80,90,120,.6);top:34px}
+.w1{left:-8px;transform:rotate(8deg)}
+.w2{left:-8px;top:40px;transform:rotate(-8deg)}
+.w3{right:-8px;transform:rotate(-8deg)}
+.w4{right:-8px;top:40px;transform:rotate(8deg)}
+.visor{position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,rgba(255,255,255,.35) 0%,transparent 35%,transparent 65%,rgba(120,180,255,.15) 100%);z-index:3;pointer-events:none}
+.shine{position:absolute;left:16px;top:12px;width:26px;height:14px;background:rgba(255,255,255,.75);border-radius:50%;transform:rotate(-25deg);filter:blur(2px);z-index:4}
+@keyframes float{0%,100%{transform:translate(-50%,-50%) rotate(-5deg)}50%{transform:translate(-46%,-56%) rotate(5deg)}}
+@keyframes tail{0%{transform:rotate(25deg)}100%{transform:rotate(50deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes twinkle{0%{opacity:.55}100%{opacity:1}}
+@keyframes nebula{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-10%,-8%) scale(1.15)}}
