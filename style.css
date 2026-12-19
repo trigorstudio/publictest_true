@@ -26,18 +26,25 @@ html, body {
 }
 
 /* le bouton reste au centre, au-dessus tant que rien n'est ajouté */
+/* Le bouton reste toujours visible et accessible : il flotte au-dessus de tout ce que
+   les contributions dessinent, sur son propre fond. */
 .centre {
-  position: relative;
-  z-index: 10;
-  min-height: 100vh;
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  gap: 8px;
   text-align: center;
-  padding: 24px;
-  pointer-events: none;
+  padding: 14px 20px;
+  background: #0b0b0bcc;
+  border: 1px solid #1e2a35;
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
 }
 .centre > * { pointer-events: auto; }
 
@@ -60,5 +67,6 @@ h1 {
 
 true-connect { display: block; margin: 6px 0; }
 
-/* une fois qu'une contribution existe, le titre s'efface pour laisser la place */
-.centre.discret { opacity: 0.14; }
+/* on ne masque jamais le bouton : on réduit seulement le texte d'accueil */
+.centre.discret h1,
+.centre.discret p { display: none; }
