@@ -1,0 +1,42 @@
+{
+  "cell": {
+    "x": 10,
+    "y": 20
+  },
+  "type": "recif",
+  "variant": "rocher",
+  "note": "Un petit phare posé sur un rocher au bord du récif : sa lumière clignote doucement la nuit pour accueillir les visiteurs de l'archipel.",
+  "interactions": [
+    {
+      "on": "idle",
+      "do": "blink"
+    },
+    {
+      "on": "click",
+      "do": "openPanel",
+      "text": "Bienvenue sur l'archipel ! Le phare veille sur les îles et guide les voyageurs. Repose-toi un instant, la marée monte doucement."
+    }
+  ],
+  "author": "contributeur-web",
+  "manifest": {
+    "adds": "une case recif / rocher en (10, 20)",
+    "permissions": [
+      "draw"
+    ],
+    "files": [
+      "contributions/10,20.json"
+    ],
+    "texts": [
+      "Un petit phare posé sur un rocher au bord du récif : sa lumière clignote doucement la nuit pour accueillir les visiteurs de l'archipel.",
+      "Bienvenue sur l'archipel ! Le phare veille sur les îles et guide les voyageurs. Repose-toi un instant, la marée monte doucement."
+    ],
+    "model": "deepseek/deepseek-v4.1-flash",
+    "intention": "un petit phare sur un rocher qui clignote la nuit, avec un mot d accueil pour les visiteurs"
+  },
+  "files": [
+    {
+      "path": "contributions/10,20.json",
+      "content": "{\n  \"cell\": {\n    \"x\": 10,\n    \"y\": 20\n  },\n  \"type\": \"recif\",\n  \"variant\": \"rocher\",\n  \"note\": \"Un petit phare posé sur un rocher au bord du récif : sa lumière clignote doucement la nuit pour accueillir les visiteurs de l'archipel.\",\n  \"interactions\": [\n    {\n      \"on\": \"idle\",\n      \"do\": \"blink\"\n    },\n    {\n      \"on\": \"click\",\n      \"do\": \"openPanel\",\n      \"text\": \"Bienvenue sur l'archipel ! Le phare veille sur les îles et guide les voyageurs. Repose-toi un instant, la marée monte doucement.\"\n    }\n  ],\n  \"author\": \"contributeur-web\",\n  \"manifest\": {\n    \"adds\": \"une case recif / rocher en (10, 20)\",\n    \"permissions\": [\n      \"draw\"\n    ],\n    \"files\": [\n      \"contributions/10,20.json\"\n    ],\n    \"texts\": [\n      \"Un petit phare posé sur un rocher au bord du récif : sa lumière clignote doucement la nuit pour accueillir les visiteurs de l'archipel.\",\n      \"Bienvenue sur l'archipel ! Le phare veille sur les îles et guide les voyageurs. Repose-toi un instant, la marée monte doucement.\"\n    ],\n    \"model\": \"deepseek/deepseek-v4.1-flash\",\n    \"intention\": \"un petit phare sur un rocher qui clignote la nuit, avec un mot d accueil pour les visiteurs\"\n  }\n}"
+    }
+  ]
+}
