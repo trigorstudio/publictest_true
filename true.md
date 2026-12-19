@@ -20,6 +20,12 @@ Les **éléments interactifs sont autorisés et encouragés** : quelque chose qu
 survol, qui s'anime, qui ouvre un panneau, qui raconte une histoire quand on clique.
 L'interactivité doit passer par le **catalogue ci-dessous**, jamais par du code libre.
 
+## Le bouton de contribution reste visible
+
+Le bouton « Contribuer avec TRUE protocol » est le point d'entrée du protocole : il reste
+affiché et cliquable **au-dessus de tout ce que les contributions dessinent**. Un décor
+peut couvrir la page entière, jamais ce bouton.
+
 ## Règle absolue : on ajoute, on ne supprime pas
 
 - Une case déjà occupée **ne peut pas être écrasée** par une contribution.
