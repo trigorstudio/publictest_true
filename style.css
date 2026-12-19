@@ -1,136 +1,64 @@
-:root {
-  --nuit: #08131c;
-  --papier: #eaf0f4;
-  --accent: #6fd08c;
-  --accent-2: #f2c14e;
-  --muted: #8aa2b4;
-  --bord: #1d3348;
-  --tuile: 22px;          /* taille d'une case à l'écran */
-}
-
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
-  background: var(--nuit);
-  color: var(--papier);
+  padding: 0;
+  min-height: 100%;
+  background: #000;
+  color: #e8eef4;
   font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  font-size: 15px;
-  line-height: 1.55;
 }
 
-body {
+#scène {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;       /* les contributions ne doivent pas créer de défilement */
+}
+
+/* couche des contributions : tout ce que les gens ajoutent vit ici */
+#contributions {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#contributions > * {
+  pointer-events: auto;
+}
+
+/* le bouton reste au centre, au-dessus tant que rien n'est ajouté */
+.centre {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  background-image:
-    radial-gradient(circle at 20% 0%, #12293c 0%, transparent 55%),
-    radial-gradient(circle at 85% 15%, #14324a 0%, transparent 45%);
-}
-
-header { padding: 22px 26px 12px; border-bottom: 2px solid var(--bord); }
-.brand { display: flex; align-items: center; gap: 14px; }
-.flag {
-  padding: 3px 9px; background: var(--accent); color: #06210f; font-weight: 700;
-  letter-spacing: .16em; font-size: 11px; border-radius: 2px;
-}
-h1 { margin: 0; font-size: 27px; letter-spacing: -.02em; }
-.tagline { margin: 10px 0 0; max-width: 80ch; color: #c6d6e2; }
-.stats { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); }
-.stats span { border: 1px solid var(--bord); padding: 3px 9px; border-radius: 3px; background: #0e1f2e; }
-.stats strong { color: var(--accent); }
-
-main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 18px;
-  padding: 18px 26px 26px;
-  align-items: start;
-}
-
-/* --- la carte : une grille de cases HTML ---------------------------------- */
-.stage {
-  position: relative;
-  border: 2px solid var(--bord);
-  border-radius: 4px;
-  background: #0b1a26;
-  padding: 8px;
-  overflow: hidden;      /* la carte est mise à l'échelle : aucune barre de défilement */
-}
-
-.world {
-  display: grid;
-  grid-template-columns: repeat(var(--cols, 40), var(--tuile));
-  grid-template-rows: repeat(var(--rows, 24), var(--tuile));
-  width: max-content;
-  position: relative;
-}
-
-.cell {
-  width: var(--tuile);
-  height: var(--tuile);
-  position: relative;
-  cursor: pointer;
-  background: #2f6f9e;
-}
-.cell.t-ocean { background: #2f6f9e; }
-.cell.t-ocean:nth-child(odd) { background: #2c6996; }
-.cell.t-sable { background: #e3d3a0; }
-.cell.t-ile { background: #5fa046; }
-.cell.t-recif { background: #3fa8a0; }
-.cell:hover { outline: 2px solid #ffffffaa; outline-offset: -2px; z-index: 3; }
-.cell.sel { outline: 2px solid var(--accent-2); outline-offset: -2px; z-index: 4; }
-
-/* couche des contributions : au-dessus des cases, sans bloquer les clics de la grille */
-.contribs {
-  position: absolute;
-  inset: 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px;
   pointer-events: none;
-  z-index: 5;
 }
-.contrib { position: absolute; }
-.contrib.world-scope { inset: 0; overflow: hidden; }
-.contrib.cell-scope { inset: 0; }
-.contrib * { pointer-events: auto; }
+.centre > * { pointer-events: auto; }
 
-.hint {
-  position: sticky;
-  left: 0;
-  bottom: 0;
-  margin-top: 8px;
-  padding: 5px 10px;
-  background: #08131ccc;
-  border: 1px solid var(--bord);
-  border-radius: 3px;
-  font-size: 12px;
-  color: #b9cddc;
-  width: max-content;
+h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #5d6d7c;
 }
 
-/* --- panneau -------------------------------------------------------------- */
-.panel { border: 2px solid var(--bord); border-radius: 4px; background: #0e1f2e; padding: 16px 18px; min-height: 260px; }
-.panel h2 { margin: 0 0 10px; font-size: 19px; }
-.panel h3 { margin: 18px 0 8px; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-2); }
-.panel p { margin: 0 0 10px; }
-.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); margin-top: 14px; }
-.legend i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; }
-dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
-dt { color: var(--muted); }
-dd { margin: 0; }
-.attach { margin: 8px 0; font-size: 13px; color: #cfe0ec; }
-.muted { color: var(--muted); }
-.small { font-size: 12px; }
-
-true-connect { display: block; margin: 10px 0 6px; }
-
-footer { border-top: 2px solid var(--bord); padding: 14px 26px 22px; font-size: 12.5px; color: var(--muted); }
-footer p { margin: 4px 0; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-code { background: #08131c; padding: 1px 5px; border-radius: 3px; color: #d7e6f2; font-size: 12.5px; }
-
-@media (max-width: 900px) {
-  main { grid-template-columns: 1fr; padding: 14px; }
-  :root { --tuile: 18px; }
+.centre p {
+  margin: 0;
+  font-size: 14px;
+  color: #7e8b98;
+  max-width: 46ch;
 }
+
+.note { font-size: 12px; color: #55626f; }
+
+true-connect { display: block; margin: 6px 0; }
+
+/* une fois qu'une contribution existe, le titre s'efface pour laisser la place */
+.centre.discret { opacity: 0.14; }
