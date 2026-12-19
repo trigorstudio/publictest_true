@@ -1,0 +1,49 @@
+{
+  "cell": {
+    "x": 33,
+    "y": 8
+  },
+  "type": "ile",
+  "variant": "maison",
+  "details": [
+    "maison",
+    "papillon"
+  ],
+  "note": "Une maison paisible avec un papillon qui vole autour, évoquant la douceur de l'archipel.",
+  "interactions": [
+    {
+      "on": "hover",
+      "do": "sway"
+    }
+  ],
+  "author": "contributeur-web",
+  "context": {
+    "cell": {
+      "x": 33,
+      "y": 8
+    },
+    "name": "Case 33,8",
+    "state": "libre",
+    "path": "contributions/{x},{y}.json"
+  },
+  "manifest": {
+    "adds": "Une maison paisible avec un papillon qui vole autour, évoquant la douceur de l'archipel.",
+    "permissions": [
+      "draw"
+    ],
+    "files": [
+      "contributions/33,8.json"
+    ],
+    "texts": [
+      "Une maison paisible avec un papillon qui vole autour, évoquant la douceur de l'archipel."
+    ],
+    "model": "deepseek/deepseek-v4.1-flash",
+    "intention": "une maison a papillons : un papillon qui vole autour de la maison"
+  },
+  "files": [
+    {
+      "path": "contributions/33,8.json",
+      "content": "{\n  \"cell\": {\n    \"x\": 33,\n    \"y\": 8\n  },\n  \"type\": \"ile\",\n  \"variant\": \"maison\",\n  \"details\": [\n    \"maison\",\n    \"papillon\"\n  ],\n  \"note\": \"Une maison paisible avec un papillon qui vole autour, évoquant la douceur de l'archipel.\",\n  \"interactions\": [\n    {\n      \"on\": \"hover\",\n      \"do\": \"sway\"\n    }\n  ],\n  \"author\": \"contributeur-web\",\n  \"context\": {\n    \"cell\": {\n      \"x\": 33,\n      \"y\": 8\n    },\n    \"name\": \"Case 33,8\",\n    \"state\": \"libre\",\n    \"path\": \"contributions/{x},{y}.json\"\n  },\n  \"manifest\": {\n    \"adds\": \"Une maison paisible avec un papillon qui vole autour, évoquant la douceur de l'archipel.\",\n    \"permissions\": [\n      \"draw\"\n    ],\n    \"files\": [\n      \"contributions/33,8.json\"\n    ],\n    \"texts\": [\n      \"Une maison paisible avec un papillon qui vole autour, évoquant la douceur de l'archipel.\"\n    ],\n    \"model\": \"deepseek/deepseek-v4.1-flash\",\n    \"intention\": \"une maison a papillons : un papillon qui vole autour de la maison\"\n  }\n}"
+    }
+  ]
+}
