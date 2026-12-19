@@ -10,60 +10,23 @@
  "origin": "Monde initial engendre le 19/12/2026. Chaque case peut etre completee par une contribution TRUE : on ajoute, on ne supprime pas.",
  "cells": [
   {
-   "x": 2,
-   "y": 18,
+   "x": 21,
+   "y": 2,
    "t": "sable"
   },
   {
-   "x": 2,
-   "y": 19,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 3,
-   "y": 17,
+   "x": 22,
+   "y": 2,
    "t": "sable"
   },
   {
-   "x": 3,
-   "y": 18,
+   "x": 23,
+   "y": 2,
    "t": "sable"
   },
   {
-   "x": 3,
-   "y": 19,
-   "t": "ile",
-   "v": "hutte"
-  },
-  {
-   "x": 3,
-   "y": 20,
-   "t": "sable"
-  },
-  {
-   "x": 4,
-   "y": 6,
-   "t": "sable"
-  },
-  {
-   "x": 4,
-   "y": 8,
-   "t": "sable"
-  },
-  {
-   "x": 4,
-   "y": 18,
-   "t": "sable"
-  },
-  {
-   "x": 4,
-   "y": 19,
-   "t": "sable"
-  },
-  {
-   "x": 4,
-   "y": 20,
+   "x": 24,
+   "y": 2,
    "t": "sable"
   },
   {
@@ -72,39 +35,38 @@
    "t": "sable"
   },
   {
+   "x": 7,
+   "y": 3,
+   "t": "sable"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "t": "sable"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "t": "sable"
+  },
+  {
+   "x": 22,
+   "y": 3,
+   "t": "sable"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "t": "sable"
+  },
+  {
+   "x": 24,
+   "y": 3,
+   "t": "sable"
+  },
+  {
    "x": 5,
    "y": 4,
-   "t": "sable"
-  },
-  {
-   "x": 5,
-   "y": 5,
-   "t": "sable"
-  },
-  {
-   "x": 5,
-   "y": 6,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 5,
-   "y": 7,
-   "t": "sable"
-  },
-  {
-   "x": 5,
-   "y": 8,
-   "t": "sable"
-  },
-  {
-   "x": 5,
-   "y": 19,
-   "t": "sable"
-  },
-  {
-   "x": 5,
-   "y": 20,
    "t": "sable"
   },
   {
@@ -114,8 +76,114 @@
    "v": "rocher"
   },
   {
+   "x": 7,
+   "y": 4,
+   "t": "sable"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 9,
+   "y": 4,
+   "t": "sable"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "t": "sable"
+  },
+  {
+   "x": 21,
+   "y": 4,
+   "t": "ile"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "t": "ile"
+  },
+  {
+   "x": 23,
+   "y": 4,
+   "t": "ile",
+   "v": "rocher"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "t": "sable"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "t": "sable"
+  },
+  {
    "x": 6,
    "y": 5,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 8,
+   "y": 5,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "t": "sable"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "t": "sable"
+  },
+  {
+   "x": 20,
+   "y": 5,
+   "t": "sable"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "t": "sable"
+  },
+  {
+   "x": 22,
+   "y": 5,
+   "t": "sable"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 24,
+   "y": 5,
+   "t": "sable"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "t": "sable"
+  },
+  {
+   "x": 5,
+   "y": 6,
    "t": "ile",
    "v": "palmier"
   },
@@ -126,12 +194,206 @@
    "v": "hutte"
   },
   {
-   "x": 6,
+   "x": 7,
+   "y": 6,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 9,
+   "y": 6,
+   "t": "sable"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "t": "sable"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "t": "recif"
+  },
+  {
+   "x": 21,
+   "y": 6,
+   "t": "sable"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "t": "sable"
+  },
+  {
+   "x": 30,
+   "y": 6,
+   "t": "sable",
+   "note": "Une barque échouée sur le sable, coque inclinée, avec un coffre entrouvert qui laisse deviner un reflet doré.",
+   "interactions": [
+    {
+     "on": "click",
+     "do": "openPanel",
+     "text": "La barque a été poussée par la marée haute. Le coffre est entrouvert : à l'intérieur, quelques coquillages, une carte délavée et une clé de laiton."
+    },
+    {
+     "on": "hover",
+     "do": "glow"
+    }
+   ],
+   "by": "contributeur-web"
+  },
+  {
+   "x": 31,
+   "y": 6,
+   "t": "sable"
+  },
+  {
+   "x": 32,
+   "y": 6,
+   "t": "sable"
+  },
+  {
+   "x": 5,
    "y": 7,
    "t": "sable"
   },
   {
    "x": 6,
+   "y": 7,
+   "t": "sable"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 8,
+   "y": 7,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 10,
+   "y": 7,
+   "t": "sable"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "t": "recif"
+  },
+  {
+   "x": 29,
+   "y": 7,
+   "t": "sable"
+  },
+  {
+   "x": 30,
+   "y": 7,
+   "t": "sable"
+  },
+  {
+   "x": 31,
+   "y": 7,
+   "t": "sable"
+  },
+  {
+   "x": 32,
+   "y": 7,
+   "t": "sable"
+  },
+  {
+   "x": 33,
+   "y": 7,
+   "t": "sable"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "t": "sable"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "t": "sable"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "t": "sable"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "t": "sable"
+  },
+  {
+   "x": 9,
+   "y": 8,
+   "t": "sable"
+  },
+  {
+   "x": 28,
+   "y": 8,
+   "t": "sable"
+  },
+  {
+   "x": 29,
+   "y": 8,
+   "t": "sable"
+  },
+  {
+   "x": 30,
+   "y": 8,
+   "t": "ile",
+   "v": "rocher"
+  },
+  {
+   "x": 31,
+   "y": 8,
+   "t": "ile",
+   "v": "hutte"
+  },
+  {
+   "x": 32,
+   "y": 8,
+   "t": "ile",
+   "note": "Une petite maison à papillons posée sur l'île : un papillon part explorer toute la carte puis revient s'y poser de temps en temps.",
+   "interactions": [
+    {
+     "on": "hover",
+     "do": "sway"
+    },
+    {
+     "on": "click",
+     "do": "openPanel",
+     "text": "Maison à papillons : ouvre l'observatoire pour suivre le papillon qui vole d'île en île et revient ici se reposer."
+    }
+   ],
+   "by": "contributeur-web"
+  },
+  {
+   "x": 33,
    "y": 8,
    "t": "sable"
   },
@@ -141,102 +403,112 @@
    "t": "sable"
   },
   {
-   "x": 7,
-   "y": 3,
-   "t": "sable"
-  },
-  {
-   "x": 7,
-   "y": 4,
-   "t": "sable"
-  },
-  {
-   "x": 7,
-   "y": 5,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 7,
-   "y": 6,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 7,
-   "y": 7,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 7,
-   "y": 8,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 8,
-   "y": 3,
-   "t": "sable"
-  },
-  {
-   "x": 8,
-   "y": 4,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 8,
-   "y": 5,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 8,
-   "y": 6,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 8,
-   "y": 7,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 8,
-   "y": 8,
-   "t": "sable"
-  },
-  {
    "x": 8,
    "y": 9,
    "t": "sable"
   },
   {
-   "x": 9,
-   "y": 4,
+   "x": 18,
+   "y": 9,
    "t": "sable"
   },
   {
-   "x": 9,
-   "y": 5,
+   "x": 19,
+   "y": 9,
    "t": "sable"
   },
   {
-   "x": 9,
-   "y": 6,
+   "x": 28,
+   "y": 9,
    "t": "sable"
   },
   {
-   "x": 9,
-   "y": 7,
+   "x": 29,
+   "y": 9,
+   "t": "sable"
+  },
+  {
+   "x": 30,
+   "y": 9,
+   "t": "ile"
+  },
+  {
+   "x": 31,
+   "y": 9,
+   "t": "ile",
+   "v": "rocher"
+  },
+  {
+   "x": 32,
+   "y": 9,
    "t": "ile",
    "v": "palmier"
   },
   {
-   "x": 9,
-   "y": 8,
+   "x": 33,
+   "y": 9,
+   "t": "sable"
+  },
+  {
+   "x": 17,
+   "y": 10,
+   "t": "sable"
+  },
+  {
+   "x": 18,
+   "y": 10,
+   "t": "ile",
+   "v": "rocher"
+  },
+  {
+   "x": 19,
+   "y": 10,
+   "t": "sable"
+  },
+  {
+   "x": 30,
+   "y": 10,
+   "t": "sable"
+  },
+  {
+   "x": 31,
+   "y": 10,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 32,
+   "y": 10,
+   "t": "sable"
+  },
+  {
+   "x": 33,
+   "y": 10,
+   "t": "sable"
+  },
+  {
+   "x": 18,
+   "y": 11,
+   "t": "sable"
+  },
+  {
+   "x": 29,
+   "y": 11,
+   "t": "sable"
+  },
+  {
+   "x": 30,
+   "y": 11,
+   "t": "sable"
+  },
+  {
+   "x": 31,
+   "y": 11,
+   "t": "sable"
+  },
+  {
+   "x": 32,
+   "y": 11,
    "t": "sable"
   },
   {
@@ -245,72 +517,19 @@
    "t": "recif"
   },
   {
-   "x": 10,
-   "y": 5,
-   "t": "sable"
-  },
-  {
-   "x": 10,
-   "y": 6,
-   "t": "sable"
-  },
-  {
-   "x": 10,
-   "y": 7,
-   "t": "sable"
-  },
-  {
-   "x": 10,
-   "y": 16,
-   "t": "sable"
-  },
-  {
-   "x": 10,
-   "y": 17,
-   "t": "sable"
-  },
-  {
-   "x": 11,
-   "y": 15,
-   "t": "sable"
-  },
-  {
-   "x": 11,
-   "y": 16,
+   "x": 20,
+   "y": 12,
    "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 11,
-   "y": 17,
-   "t": "sable"
-  },
-  {
-   "x": 12,
-   "y": 14,
-   "t": "sable"
-  },
-  {
-   "x": 12,
-   "y": 15,
-   "t": "sable"
-  },
-  {
-   "x": 12,
-   "y": 16,
-   "t": "ile",
-   "v": "hutte"
-  },
-  {
-   "x": 12,
-   "y": 17,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 12,
-   "y": 18,
-   "t": "sable"
+   "v": "palmier",
+   "note": "Un ilot de plus au large, pour tester le flux complet.",
+   "interactions": [
+    {
+     "on": "click",
+     "do": "openPanel",
+     "text": "Ici, un test de bout en bout."
+    }
+   ],
+   "by": "hermes"
   },
   {
    "x": 13,
@@ -318,8 +537,33 @@
    "t": "sable"
   },
   {
+   "x": 12,
+   "y": 14,
+   "t": "sable"
+  },
+  {
    "x": 13,
    "y": 14,
+   "t": "sable"
+  },
+  {
+   "x": 14,
+   "y": 14,
+   "t": "sable"
+  },
+  {
+   "x": 16,
+   "y": 14,
+   "t": "sable"
+  },
+  {
+   "x": 11,
+   "y": 15,
+   "t": "sable"
+  },
+  {
+   "x": 12,
+   "y": 15,
    "t": "sable"
   },
   {
@@ -327,28 +571,6 @@
    "y": 15,
    "t": "ile",
    "v": "palmier"
-  },
-  {
-   "x": 13,
-   "y": 16,
-   "t": "ile",
-   "v": "rocher"
-  },
-  {
-   "x": 13,
-   "y": 17,
-   "t": "ile"
-  },
-  {
-   "x": 13,
-   "y": 18,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 14,
-   "y": 14,
-   "t": "sable"
   },
   {
    "x": 14,
@@ -357,57 +579,10 @@
    "v": "hutte"
   },
   {
-   "x": 14,
-   "y": 16,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 14,
-   "y": 17,
-   "t": "ile"
-  },
-  {
-   "x": 14,
-   "y": 18,
-   "t": "sable"
-  },
-  {
-   "x": 14,
-   "y": 19,
-   "t": "sable"
-  },
-  {
    "x": 15,
    "y": 15,
    "t": "ile",
    "v": "rocher"
-  },
-  {
-   "x": 15,
-   "y": 16,
-   "t": "sable"
-  },
-  {
-   "x": 15,
-   "y": 17,
-   "t": "ile",
-   "v": "rocher"
-  },
-  {
-   "x": 15,
-   "y": 18,
-   "t": "sable"
-  },
-  {
-   "x": 16,
-   "y": 6,
-   "t": "recif"
-  },
-  {
-   "x": 16,
-   "y": 14,
-   "t": "sable"
   },
   {
    "x": 16,
@@ -415,187 +590,8 @@
    "t": "sable"
   },
   {
-   "x": 16,
-   "y": 17,
-   "t": "sable"
-  },
-  {
-   "x": 17,
-   "y": 7,
-   "t": "recif"
-  },
-  {
-   "x": 17,
-   "y": 10,
-   "t": "sable"
-  },
-  {
-   "x": 18,
-   "y": 9,
-   "t": "sable"
-  },
-  {
-   "x": 18,
-   "y": 10,
-   "t": "ile",
-   "v": "rocher"
-  },
-  {
-   "x": 18,
-   "y": 11,
-   "t": "sable"
-  },
-  {
-   "x": 19,
-   "y": 9,
-   "t": "sable"
-  },
-  {
-   "x": 19,
-   "y": 10,
-   "t": "sable"
-  },
-  {
-   "x": 20,
-   "y": 4,
-   "t": "sable"
-  },
-  {
-   "x": 20,
-   "y": 5,
-   "t": "sable"
-  },
-  {
-   "x": 21,
-   "y": 2,
-   "t": "sable"
-  },
-  {
-   "x": 21,
-   "y": 3,
-   "t": "sable"
-  },
-  {
-   "x": 21,
-   "y": 4,
-   "t": "ile"
-  },
-  {
-   "x": 21,
-   "y": 5,
-   "t": "sable"
-  },
-  {
-   "x": 21,
-   "y": 6,
-   "t": "sable"
-  },
-  {
-   "x": 22,
-   "y": 2,
-   "t": "sable"
-  },
-  {
-   "x": 22,
-   "y": 3,
-   "t": "sable"
-  },
-  {
-   "x": 22,
-   "y": 4,
-   "t": "ile"
-  },
-  {
-   "x": 22,
-   "y": 5,
-   "t": "sable"
-  },
-  {
-   "x": 22,
-   "y": 6,
-   "t": "sable"
-  },
-  {
-   "x": 23,
-   "y": 2,
-   "t": "sable"
-  },
-  {
-   "x": 23,
-   "y": 3,
-   "t": "sable"
-  },
-  {
-   "x": 23,
-   "y": 4,
-   "t": "ile",
-   "v": "rocher"
-  },
-  {
-   "x": 23,
-   "y": 5,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 24,
-   "y": 2,
-   "t": "sable"
-  },
-  {
-   "x": 24,
-   "y": 3,
-   "t": "sable"
-  },
-  {
-   "x": 24,
-   "y": 4,
-   "t": "sable"
-  },
-  {
-   "x": 24,
-   "y": 5,
-   "t": "sable"
-  },
-  {
-   "x": 24,
-   "y": 16,
-   "t": "sable"
-  },
-  {
-   "x": 24,
-   "y": 17,
-   "t": "sable"
-  },
-  {
-   "x": 24,
-   "y": 18,
-   "t": "sable"
-  },
-  {
    "x": 25,
    "y": 15,
-   "t": "sable"
-  },
-  {
-   "x": 25,
-   "y": 16,
-   "t": "sable"
-  },
-  {
-   "x": 25,
-   "y": 17,
-   "t": "sable"
-  },
-  {
-   "x": 25,
-   "y": 18,
-   "t": "ile",
-   "v": "rocher"
-  },
-  {
-   "x": 25,
-   "y": 19,
    "t": "sable"
   },
   {
@@ -604,186 +600,8 @@
    "t": "sable"
   },
   {
-   "x": 26,
-   "y": 16,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 26,
-   "y": 17,
-   "t": "ile"
-  },
-  {
-   "x": 26,
-   "y": 18,
-   "t": "ile",
-   "v": "rocher"
-  },
-  {
-   "x": 27,
-   "y": 16,
-   "t": "sable"
-  },
-  {
-   "x": 27,
-   "y": 17,
-   "t": "ile",
-   "v": "hutte"
-  },
-  {
-   "x": 27,
-   "y": 18,
-   "t": "ile"
-  },
-  {
-   "x": 28,
-   "y": 8,
-   "t": "sable"
-  },
-  {
-   "x": 28,
-   "y": 9,
-   "t": "sable"
-  },
-  {
    "x": 28,
    "y": 15,
-   "t": "sable"
-  },
-  {
-   "x": 28,
-   "y": 17,
-   "t": "sable"
-  },
-  {
-   "x": 29,
-   "y": 7,
-   "t": "sable"
-  },
-  {
-   "x": 29,
-   "y": 8,
-   "t": "sable"
-  },
-  {
-   "x": 29,
-   "y": 9,
-   "t": "sable"
-  },
-  {
-   "x": 29,
-   "y": 11,
-   "t": "sable"
-  },
-  {
-   "x": 30,
-   "y": 7,
-   "t": "sable"
-  },
-  {
-   "x": 30,
-   "y": 8,
-   "t": "ile",
-   "v": "rocher"
-  },
-  {
-   "x": 30,
-   "y": 9,
-   "t": "ile"
-  },
-  {
-   "x": 30,
-   "y": 10,
-   "t": "sable"
-  },
-  {
-   "x": 30,
-   "y": 11,
-   "t": "sable"
-  },
-  {
-   "x": 31,
-   "y": 6,
-   "t": "sable"
-  },
-  {
-   "x": 31,
-   "y": 7,
-   "t": "sable"
-  },
-  {
-   "x": 31,
-   "y": 8,
-   "t": "ile",
-   "v": "hutte"
-  },
-  {
-   "x": 31,
-   "y": 9,
-   "t": "ile",
-   "v": "rocher"
-  },
-  {
-   "x": 31,
-   "y": 10,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 31,
-   "y": 11,
-   "t": "sable"
-  },
-  {
-   "x": 32,
-   "y": 6,
-   "t": "sable"
-  },
-  {
-   "x": 32,
-   "y": 7,
-   "t": "sable"
-  },
-  {
-   "x": 32,
-   "y": 8,
-   "t": "ile"
-  },
-  {
-   "x": 32,
-   "y": 9,
-   "t": "ile",
-   "v": "palmier"
-  },
-  {
-   "x": 32,
-   "y": 10,
-   "t": "sable"
-  },
-  {
-   "x": 32,
-   "y": 11,
-   "t": "sable"
-  },
-  {
-   "x": 33,
-   "y": 7,
-   "t": "sable"
-  },
-  {
-   "x": 33,
-   "y": 8,
-   "t": "sable"
-  },
-  {
-   "x": 33,
-   "y": 9,
-   "t": "sable"
-  },
-  {
-   "x": 33,
-   "y": 10,
    "t": "sable"
   },
   {
@@ -797,30 +615,185 @@
    "t": "recif"
   },
   {
-   "x": 35,
-   "y": 19,
+   "x": 10,
+   "y": 16,
    "t": "sable"
   },
   {
-   "x": 35,
-   "y": 20,
-   "t": "sable"
-  },
-  {
-   "x": 36,
-   "y": 19,
-   "t": "sable"
-  },
-  {
-   "x": 36,
-   "y": 20,
+   "x": 11,
+   "y": 16,
    "t": "ile",
    "v": "palmier"
   },
   {
-   "x": 36,
-   "y": 22,
+   "x": 12,
+   "y": 16,
+   "t": "ile",
+   "v": "hutte"
+  },
+  {
+   "x": 13,
+   "y": 16,
+   "t": "ile",
+   "v": "rocher"
+  },
+  {
+   "x": 14,
+   "y": 16,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 15,
+   "y": 16,
    "t": "sable"
+  },
+  {
+   "x": 24,
+   "y": 16,
+   "t": "sable"
+  },
+  {
+   "x": 25,
+   "y": 16,
+   "t": "sable"
+  },
+  {
+   "x": 26,
+   "y": 16,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 27,
+   "y": 16,
+   "t": "sable"
+  },
+  {
+   "x": 3,
+   "y": 17,
+   "t": "sable"
+  },
+  {
+   "x": 10,
+   "y": 17,
+   "t": "sable"
+  },
+  {
+   "x": 11,
+   "y": 17,
+   "t": "sable"
+  },
+  {
+   "x": 12,
+   "y": 17,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 13,
+   "y": 17,
+   "t": "ile"
+  },
+  {
+   "x": 14,
+   "y": 17,
+   "t": "ile"
+  },
+  {
+   "x": 15,
+   "y": 17,
+   "t": "ile",
+   "v": "rocher"
+  },
+  {
+   "x": 16,
+   "y": 17,
+   "t": "sable"
+  },
+  {
+   "x": 24,
+   "y": 17,
+   "t": "sable"
+  },
+  {
+   "x": 25,
+   "y": 17,
+   "t": "sable"
+  },
+  {
+   "x": 26,
+   "y": 17,
+   "t": "ile"
+  },
+  {
+   "x": 27,
+   "y": 17,
+   "t": "ile",
+   "v": "hutte"
+  },
+  {
+   "x": 28,
+   "y": 17,
+   "t": "sable"
+  },
+  {
+   "x": 2,
+   "y": 18,
+   "t": "sable"
+  },
+  {
+   "x": 3,
+   "y": 18,
+   "t": "sable"
+  },
+  {
+   "x": 4,
+   "y": 18,
+   "t": "sable"
+  },
+  {
+   "x": 12,
+   "y": 18,
+   "t": "sable"
+  },
+  {
+   "x": 13,
+   "y": 18,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 14,
+   "y": 18,
+   "t": "sable"
+  },
+  {
+   "x": 15,
+   "y": 18,
+   "t": "sable"
+  },
+  {
+   "x": 24,
+   "y": 18,
+   "t": "sable"
+  },
+  {
+   "x": 25,
+   "y": 18,
+   "t": "ile",
+   "v": "rocher"
+  },
+  {
+   "x": 26,
+   "y": 18,
+   "t": "ile",
+   "v": "rocher"
+  },
+  {
+   "x": 27,
+   "y": 18,
+   "t": "ile"
   },
   {
    "x": 37,
@@ -828,8 +801,105 @@
    "t": "sable"
   },
   {
+   "x": 38,
+   "y": 18,
+   "t": "sable"
+  },
+  {
+   "x": 2,
+   "y": 19,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 3,
+   "y": 19,
+   "t": "ile",
+   "v": "hutte"
+  },
+  {
+   "x": 4,
+   "y": 19,
+   "t": "sable"
+  },
+  {
+   "x": 5,
+   "y": 19,
+   "t": "sable"
+  },
+  {
+   "x": 14,
+   "y": 19,
+   "t": "sable"
+  },
+  {
+   "x": 25,
+   "y": 19,
+   "t": "sable"
+  },
+  {
+   "x": 35,
+   "y": 19,
+   "t": "sable"
+  },
+  {
+   "x": 36,
+   "y": 19,
+   "t": "sable"
+  },
+  {
    "x": 37,
    "y": 19,
+   "t": "ile",
+   "v": "palmier"
+  },
+  {
+   "x": 38,
+   "y": 19,
+   "t": "sable"
+  },
+  {
+   "x": 3,
+   "y": 20,
+   "t": "sable"
+  },
+  {
+   "x": 4,
+   "y": 20,
+   "t": "sable"
+  },
+  {
+   "x": 5,
+   "y": 20,
+   "t": "sable"
+  },
+  {
+   "x": 10,
+   "y": 20,
+   "t": "recif",
+   "v": "rocher",
+   "note": "Un petit phare posé sur un rocher au bord du récif : sa lumière clignote doucement la nuit pour accueillir les visiteurs de l'archipel.",
+   "interactions": [
+    {
+     "on": "idle",
+     "do": "blink"
+    },
+    {
+     "on": "click",
+     "do": "openPanel",
+     "text": "Bienvenue sur l'archipel ! Le phare veille sur les îles et guide les voyageurs. Repose-toi un instant, la marée monte doucement."
+    }
+   ],
+   "by": "contributeur-web"
+  },
+  {
+   "x": 35,
+   "y": 20,
+   "t": "sable"
+  },
+  {
+   "x": 36,
+   "y": 20,
    "t": "ile",
    "v": "palmier"
   },
@@ -837,26 +907,16 @@
    "x": 37,
    "y": 20,
    "t": "ile"
+  },
+  {
+   "x": 38,
+   "y": 20,
+   "t": "sable"
   },
   {
    "x": 37,
    "y": 21,
    "t": "ile"
-  },
-  {
-   "x": 38,
-   "y": 18,
-   "t": "sable"
-  },
-  {
-   "x": 38,
-   "y": 19,
-   "t": "sable"
-  },
-  {
-   "x": 38,
-   "y": 20,
-   "t": "sable"
   },
   {
    "x": 38,
@@ -867,6 +927,31 @@
    "x": 39,
    "y": 21,
    "t": "sable"
+  },
+  {
+   "x": 36,
+   "y": 22,
+   "t": "sable"
+  },
+  {
+   "x": 0,
+   "y": 23,
+   "t": "recif",
+   "note": "Recif pose au coin sud-ouest pour valider le flux GitHub App.",
+   "interactions": [
+    {
+     "on": "idle",
+     "do": "blink",
+     "text": "Balise de test."
+    }
+   ],
+   "by": "hermes-test-app"
   }
- ]
+ ],
+ "assembledAt": "2026-12-19T18:35:44.370Z",
+ "contributions": {
+  "total": 5,
+  "appliquees": 5,
+  "ignorees": []
+ }
 }
