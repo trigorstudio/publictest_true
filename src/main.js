@@ -167,6 +167,18 @@ function selectionne(cell) {
     .join('');
 
   cellNote.textContent = c.note || NOTES[c.t] || NOTES.ocean;
+
+  // On transmet au protocole les données de la case : TRUE ne connaît pas ce monde,
+  // c'est le projet qui décide quoi envoyer.
+  const bouton = document.querySelector('true-connect');
+  if (bouton) {
+    bouton.setAttribute('context', JSON.stringify({
+      cell: { x: c.x, y: c.y },
+      name: `Case ${c.x},${c.y}`,
+      description: LIBELLES[c.t] || c.t,
+      path: 'contributions/{x},{y}.json',
+    }));
+  }
   hintEl.textContent = `case (${c.x}, ${c.y}) — ${LIBELLES[c.t] || c.t}`;
   rendre();
 }
