@@ -39,13 +39,12 @@ html, body {
   align-items: center;
   gap: 8px;
   text-align: center;
-  padding: 14px 20px;
-  background: #0b0b0bcc;
-  border: 1px solid #1e2a35;
-  border-radius: 10px;
-  backdrop-filter: blur(3px);
-  pointer-events: auto;
+  padding: 0;
+  background: none;      /* pas de cadre : le bouton flotte seul */
+  border: 0;
+  pointer-events: none;
 }
+.centre > * { pointer-events: auto; }
 .centre > * { pointer-events: auto; }
 
 h1 {
