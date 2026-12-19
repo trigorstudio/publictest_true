@@ -1,41 +1,8 @@
 [
  {
-  "slug": "case-26-9",
-  "name": "océan infini",
-  "createdAt": "",
-  "cell": {
-   "x": 26,
-   "y": 9
-  },
-  "scope": "world",
-  "html": "<div class=\"océan\"><div class=\"vague\"></div><div class=\"vague2\"></div></div>\n",
-  "css": "/* océan infini */\n.océan {width:100vw;height:100vh;background:#1a5fb4;position:relative;overflow:hidden}.vague{position:absolute;bottom:20%;left:-10%;width:120%;height:15%;background:#4a9fe0;border-radius:50%;animation:vague 8s infinite linear}.vague2{position:absolute;bottom:30%;left:-5%;width:130%;height:10%;background:#3a8fd0;border-radius:50%;animation:vague2 6s infinite linear}@keyframes vague{0%{transform:translateX(0)}100%{transform:translateX(100px)}}@keyframes vague2{0%{transform:translateX(0)}100%{transform:translateX(-100px)}}\n"
- },
- {
-  "slug": "case-31-8",
-  "name": "Météore attractif",
-  "createdAt": "",
-  "cell": {
-   "x": 31,
-   "y": 8
-  },
-  "scope": "cell",
-  "html": "<div class=\"meteor-attractor\"><div class=\"meteor\"></div><div class=\"impact\"></div></div>\n",
-  "css": "/* Météore attractif */\n.meteor-attractor { position: relative; width: 100%; height: 100%; } .meteor { position: absolute; width: 20px; height: 20px; background: radial-gradient(circle, #ff9900, #ff0000); border-radius: 50%; box-shadow: 0 0 10px #ff5500; animation: fall 3s linear infinite; } .impact { position: absolute; width: 40px; height: 40px; background: radial-gradient(circle, #ffff00, #ff5500); border-radius: 50%; opacity: 0; animation: impact 0.5s ease-out; } @keyframes fall { 0% { top: -20px; left: 50%; transform: translateX(-50%); } 100% { top: 100%; left: 50%; transform: translateX(-50%); } } @keyframes impact { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }\n"
- },
- {
-  "slug": "crabe",
-  "name": "Crabe Traverseur",
-  "createdAt": "",
-  "cell": null,
-  "scope": "world",
-  "html": "<div class=\"crabe-container\"><div class=\"crabe\"><div class=\"pinces\"></div><div class=\"corps\"></div></div></div>\n",
-  "css": "/* Crabe Traverseur */\n.crabe-container { width: 100%; height: 100px; overflow: hidden; position: relative; background: linear-gradient(to bottom, #f5deb3 0%, #f5deb3 50%, #8b4513 50%, #8b4513 100%); } .crabe { position: absolute; left: -100px; top: 30px; animation: traverser 8s linear infinite; } .pinces { width: 40px; height: 20px; background: #ff4500; border-radius: 50% 50% 0 0; position: absolute; top: 10px; left: 0; animation: agiterPince 0.5s infinite alternate; } .corps { width: 60px; height: 40px; background: #ff4500; border-radius: 50% 50% 50% 50%; position: absolute; top: 0; left: 30px; } .crabe .pinces:nth-child(1) { left: 0; } .crabe .pinces:nth-child(2) { right: 0; transform: scaleX(-1); } @keyframes traverser { 0% { left: -100px; } 100% { left: calc(100vw + 100px); } } @keyframes agiterPince { 0% { transform: rotate(-20deg); } 100% { transform: rotate(20deg); } }\n"
- },
- {
   "slug": "maison",
   "name": "La maison a papillons",
-  "createdAt": "",
+  "createdAt": "2026-12-19T18:56:29Z",
   "cell": {
    "x": 33,
    "y": 8
@@ -45,22 +12,55 @@
   "css": "/* Une petite maison pixel sur sa case. */\n.maison { position: relative; width: 100%; height: 100%; }\n.maison .toit {\n  position: absolute; left: 10%; top: 12%; width: 80%; height: 34%;\n  background: #c1502e; box-shadow: inset 0 -3px 0 #8f3520;\n}\n.maison .mur {\n  position: absolute; left: 18%; top: 46%; width: 64%; height: 44%;\n  background: #f4efe3; box-shadow: inset 0 -3px 0 #d8cdb8, inset 6px 0 0 #ffffff55;\n}\n.maison:hover .toit { filter: brightness(1.15); }\n"
  },
  {
-  "slug": "ocean-commun",
-  "name": "Océan ondulant",
-  "createdAt": "",
-  "cell": null,
-  "scope": "world",
-  "html": "<div class=\"ocean-container\"><div class=\"wave\"></div><div class=\"wave wave-2\"></div></div>\n",
-  "css": "/* Océan ondulant */\n.ocean-container { position: absolute; inset: 0; width: 100%; height: 100%; background: #1a5fb4; overflow: hidden; } .wave { position: absolute; bottom: 0; left: 0; width: 200%; height: 100px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' fill='%23154a8c'/%3E%3C/svg%3E\"); background-size: 50% 100%; height: 120px; } .wave-2 { bottom: 20px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' fill='%23123f70'/%3E%3C/svg%3E\"); background-size: 50% 100%; opacity: 0.7; } @keyframes wave { 0% { transform: translateX(0); } 50% { transform: translateX(-25%); } 100% { transform: translateX(0); } } .wave { animation: wave 8s linear infinite; } .wave-2 { animation: wave 6s linear infinite reverse; }\n"
- },
- {
   "slug": "papillon",
   "name": "Le papillon qui traverse la carte",
-  "createdAt": "",
+  "createdAt": "2026-12-19T18:56:29Z",
   "cell": null,
   "scope": "world",
   "html": "<div class=\"papillon\" title=\"Le papillon de Trigor\">\n  <svg viewBox=\"0 0 12 9\" width=\"18\" height=\"14\" aria-hidden=\"true\">\n    <g fill=\"#e58fd0\"><rect x=\"1\" y=\"1\" width=\"3\" height=\"2\"/><rect x=\"8\" y=\"1\" width=\"3\" height=\"2\"/>\n      <rect x=\"0\" y=\"3\" width=\"3\" height=\"2\"/><rect x=\"9\" y=\"3\" width=\"3\" height=\"2\"/>\n      <rect x=\"2\" y=\"4\" width=\"2\" height=\"2\"/><rect x=\"8\" y=\"4\" width=\"2\" height=\"2\"/></g>\n    <g fill=\"#2a1f18\"><rect x=\"5\" y=\"1\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"2\" width=\"2\" height=\"5\"/>\n      <rect x=\"4\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"0\" width=\"1\" height=\"1\"/></g>\n  </svg>\n</div>\n",
   "css": "/* Le papillon de Trigor : il traverse toute la carte, sans rester sur une case. */\n.papillon {\n  position: absolute;\n  width: 18px;\n  height: 14px;\n  filter: drop-shadow(0 1px 1px #0008);\n  animation: papillon-voyage 34s linear infinite, papillon-battement 0.5s steps(2) infinite;\n}\n@keyframes papillon-voyage {\n  0%   { left: 4%;  top: 70%; }\n  12%  { left: 22%; top: 28%; }\n  25%  { left: 41%; top: 60%; }\n  38%  { left: 58%; top: 22%; }\n  52%  { left: 74%; top: 55%; }\n  66%  { left: 88%; top: 32%; }\n  78%  { left: 62%; top: 78%; }\n  90%  { left: 26%; top: 48%; }\n  100% { left: 4%;  top: 70%; }\n}\n@keyframes papillon-battement {\n  0%   { transform: scaleX(1); }\n  100% { transform: scaleX(0.55); }\n}\n"
+ },
+ {
+  "slug": "crabe",
+  "name": "Crabe Traverseur",
+  "createdAt": "2026-12-19T19:05:08Z",
+  "cell": null,
+  "scope": "world",
+  "html": "<div class=\"crabe-container\"><div class=\"crabe\"><div class=\"pinces\"></div><div class=\"corps\"></div></div></div>\n",
+  "css": "/* Crabe Traverseur */\n.crabe-container { width: 100%; height: 100px; overflow: hidden; position: relative; background: linear-gradient(to bottom, #f5deb3 0%, #f5deb3 50%, #8b4513 50%, #8b4513 100%); } .crabe { position: absolute; left: -100px; top: 30px; animation: traverser 8s linear infinite; } .pinces { width: 40px; height: 20px; background: #ff4500; border-radius: 50% 50% 0 0; position: absolute; top: 10px; left: 0; animation: agiterPince 0.5s infinite alternate; } .corps { width: 60px; height: 40px; background: #ff4500; border-radius: 50% 50% 50% 50%; position: absolute; top: 0; left: 30px; } .crabe .pinces:nth-child(1) { left: 0; } .crabe .pinces:nth-child(2) { right: 0; transform: scaleX(-1); } @keyframes traverser { 0% { left: -100px; } 100% { left: calc(100vw + 100px); } } @keyframes agiterPince { 0% { transform: rotate(-20deg); } 100% { transform: rotate(20deg); } }\n"
+ },
+ {
+  "slug": "case-31-8",
+  "name": "Météore attractif",
+  "createdAt": "2026-12-19T19:11:09Z",
+  "cell": {
+   "x": 31,
+   "y": 8
+  },
+  "scope": "cell",
+  "html": "<div class=\"meteor-attractor\"><div class=\"meteor\"></div><div class=\"impact\"></div></div>\n",
+  "css": "/* Météore attractif */\n.meteor-attractor { position: relative; width: 100%; height: 100%; } .meteor { position: absolute; width: 20px; height: 20px; background: radial-gradient(circle, #ff9900, #ff0000); border-radius: 50%; box-shadow: 0 0 10px #ff5500; animation: fall 3s linear infinite; } .impact { position: absolute; width: 40px; height: 40px; background: radial-gradient(circle, #ffff00, #ff5500); border-radius: 50%; opacity: 0; animation: impact 0.5s ease-out; } @keyframes fall { 0% { top: -20px; left: 50%; transform: translateX(-50%); } 100% { top: 100%; left: 50%; transform: translateX(-50%); } } @keyframes impact { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }\n"
+ },
+ {
+  "slug": "case-26-9",
+  "name": "océan infini",
+  "createdAt": "2026-12-19T19:35:19Z",
+  "cell": {
+   "x": 26,
+   "y": 9
+  },
+  "scope": "world",
+  "html": "<div class=\"océan\"><div class=\"vague\"></div><div class=\"vague2\"></div></div>\n",
+  "css": "/* océan infini */\n.océan {width:100vw;height:100vh;background:#1a5fb4;position:relative;overflow:hidden}.vague{position:absolute;bottom:20%;left:-10%;width:120%;height:15%;background:#4a9fe0;border-radius:50%;animation:vague 8s infinite linear}.vague2{position:absolute;bottom:30%;left:-5%;width:130%;height:10%;background:#3a8fd0;border-radius:50%;animation:vague2 6s infinite linear}@keyframes vague{0%{transform:translateX(0)}100%{transform:translateX(100px)}}@keyframes vague2{0%{transform:translateX(0)}100%{transform:translateX(-100px)}}\n"
+ },
+ {
+  "slug": "ocean-commun",
+  "name": "Océan ondulant",
+  "createdAt": "2026-12-19T19:51:18Z",
+  "cell": null,
+  "scope": "world",
+  "html": "<div class=\"ocean-container\"><div class=\"wave\"></div><div class=\"wave wave-2\"></div></div>\n",
+  "css": "/* Océan ondulant */\n.ocean-container { position: absolute; inset: 0; width: 100%; height: 100%; background: #1a5fb4; overflow: hidden; } .wave { position: absolute; bottom: 0; left: 0; width: 200%; height: 100px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' fill='%23154a8c'/%3E%3C/svg%3E\"); background-size: 50% 100%; height: 120px; } .wave-2 { bottom: 20px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' fill='%23123f70'/%3E%3C/svg%3E\"); background-size: 50% 100%; opacity: 0.7; } @keyframes wave { 0% { transform: translateX(0); } 50% { transform: translateX(-25%); } 100% { transform: translateX(0); } } .wave { animation: wave 8s linear infinite; } .wave-2 { animation: wave 6s linear infinite reverse; }\n"
  },
  {
   "slug": "case-x-y",
@@ -106,5 +106,14 @@
   "scope": "world",
   "html": "<div class='scene'>\n  <div class='stars'></div>\n  <div class='nebula'></div>\n  <div class='cat'>\n    <div class='tail'></div>\n    <div class='body'>\n      <div class='chest'></div>\n      <div class='arm left'></div>\n      <div class='arm right'></div>\n      <div class='leg left'></div>\n      <div class='leg right'></div>\n    </div>\n    <div class='helmet'>\n      <div class='head'>\n        <div class='ear left'></div>\n        <div class='ear right'></div>\n        <div class='eye left'></div>\n        <div class='eye right'></div>\n        <div class='nose'></div>\n        <div class='whisker w1'></div>\n        <div class='whisker w2'></div>\n        <div class='whisker w3'></div>\n        <div class='whisker w4'></div>\n      </div>\n      <div class='visor'></div>\n      <div class='shine'></div>\n    </div>\n  </div>\n</div>\n",
   "css": "/* chat-cosmonaute */\n.scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1b2a5e 0%,#0a0f2a 45%,#030616 100%)}\n.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 25% 70%,#fff,transparent),radial-gradient(2px 2px at 40% 15%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff,transparent),radial-gradient(2px 2px at 70% 25%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 65%,#cfe0ff,transparent),radial-gradient(2px 2px at 15% 85%,#fff,transparent),radial-gradient(1.5px 1.5px at 65% 85%,#fff,transparent),radial-gradient(2px 2px at 92% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 48% 92%,#cfe0ff,transparent);background-repeat:no-repeat;opacity:.9;animation:twinkle 4s ease-in-out infinite alternate}\n.nebula{position:absolute;width:70%;height:70%;left:55%;top:60%;background:radial-gradient(circle,rgba(120,80,255,.28),transparent 70%);filter:blur(10px);animation:nebula 12s ease-in-out infinite alternate}\n.cat{position:absolute;left:50%;top:50%;width:130px;height:170px;transform:translate(-50%,-50%);animation:float 6s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}\n.tail{position:absolute;width:50px;height:50px;right:-8px;bottom:18px;border:10px solid #e8ecf5;border-left-color:transparent;border-top-color:transparent;border-radius:50%;transform:rotate(35deg);animation:tail 3s ease-in-out infinite alternate}\n.body{position:absolute;left:30px;top:74px;width:70px;height:78px;background:linear-gradient(145deg,#fff,#cfd6e8);border-radius:32px 32px 26px 26px;box-shadow:inset -6px -6px 12px rgba(80,90,130,.25)}\n.chest{position:absolute;left:22px;top:18px;width:26px;height:20px;background:#1b2a5e;border-radius:6px;box-shadow:0 0 0 3px #9aa7c7,inset 0 0 8px #4cf}\n.arm{position:absolute;width:22px;height:46px;background:linear-gradient(#fff,#cfd6e8);border-radius:12px;top:86px}\n.arm.left{left:10px;transform:rotate(25deg)}\n.arm.right{right:10px;transform:rotate(-25deg)}\n.leg{position:absolute;width:24px;height:34px;background:linear-gradient(#fff,#cfd6e8);border-radius:12px;bottom:8px}\n.leg.left{left:34px}\n.leg.right{right:34px}\n.helmet{position:absolute;left:22px;top:0;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(180,210,255,.35) 40%,rgba(70,110,200,.25) 70%,rgba(20,30,70,.45));border:3px solid rgba(255,255,255,.85);box-shadow:0 0 18px rgba(120,180,255,.7),inset 0 0 20px rgba(120,180,255,.35);overflow:hidden}\n.head{position:absolute;left:11px;top:14px;width:58px;height:54px;background:linear-gradient(145deg,#fff,#e3e8f5);border-radius:50% 50% 48% 48%;z-index:2}\n.ear{position:absolute;width:20px;height:20px;background:#fff;top:-8px;clip-path:polygon(50% 0,100% 100%,0 100%)}\n.ear.left{left:2px;transform:rotate(-10deg)}\n.ear.right{right:2px;transform:rotate(10deg)}\n.eye{position:absolute;width:8px;height:10px;background:#14213d;border-radius:50%;top:20px;animation:blink 4s infinite}\n.eye.left{left:12px}\n.eye.right{right:12px}\n.nose{position:absolute;left:50%;top:30px;width:8px;height:6px;margin-left:-4px;background:#f08aa0;border-radius:0 0 50% 50%}\n.whisker{position:absolute;width:16px;height:1.5px;background:rgba(80,90,120,.6);top:34px}\n.w1{left:-8px;transform:rotate(8deg)}\n.w2{left:-8px;top:40px;transform:rotate(-8deg)}\n.w3{right:-8px;transform:rotate(-8deg)}\n.w4{right:-8px;top:40px;transform:rotate(8deg)}\n.visor{position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,rgba(255,255,255,.35) 0%,transparent 35%,transparent 65%,rgba(120,180,255,.15) 100%);z-index:3;pointer-events:none}\n.shine{position:absolute;left:16px;top:12px;width:26px;height:14px;background:rgba(255,255,255,.75);border-radius:50%;transform:rotate(-25deg);filter:blur(2px);z-index:4}\n@keyframes float{0%,100%{transform:translate(-50%,-50%) rotate(-5deg)}50%{transform:translate(-46%,-56%) rotate(5deg)}}\n@keyframes tail{0%{transform:rotate(25deg)}100%{transform:rotate(50deg)}}\n@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}\n@keyframes twinkle{0%{opacity:.55}100%{opacity:1}}\n@keyframes nebula{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-10%,-8%) scale(1.15)}}\n"
+ },
+ {
+  "slug": "chat-et-souris-de-l-espace-d03a",
+  "name": "chat et souris de l'espace",
+  "createdAt": "2026-12-19T21:09:28Z",
+  "cell": null,
+  "scope": "cell",
+  "html": "<div class='sc-scene' aria-hidden='true'><div class='sc-stars'></div><div class='sc-mouse'><span class='sc-mear sc-mear-l'></span><span class='sc-mear sc-mear-r'></span><span class='sc-mbody'></span><span class='sc-mdome'></span><span class='sc-meye'></span><span class='sc-mtail'></span></div><div class='sc-cat'><span class='sc-ctail'></span><span class='sc-cleg sc-cleg-l'></span><span class='sc-cleg sc-cleg-r'></span><span class='sc-cbody'></span><span class='sc-chead'></span><span class='sc-cear sc-cear-l'></span><span class='sc-cear sc-cear-r'></span><span class='sc-ceye'></span></div></div>\n",
+  "css": "/* chat et souris de l'espace */\n.sc-scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1b2a4a,#070b18 70%);font-size:0;line-height:0}.sc-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 15%,#cfe6ff,transparent),radial-gradient(1.5px 1.5px at 85% 65%,#fff,transparent),radial-gradient(1px 1px at 40% 80%,#ffe9b0,transparent),radial-gradient(1px 1px at 10% 60%,#fff,transparent);background-size:100% 100%;animation:sc-twinkle 3s ease-in-out infinite alternate}@keyframes sc-twinkle{from{opacity:.45}to{opacity:1}}.sc-mouse,.sc-cat{position:absolute;transform:translate(-50%,-50%);animation:sc-path 9s linear infinite both;will-change:left,top}.sc-mouse{width:46px;height:28px;animation-delay:0s}.sc-cat{width:66px;height:38px;animation-delay:.55s}.sc-mbody{position:absolute;left:2px;top:6px;width:38px;height:22px;border-radius:50% 55% 55% 50%;background:linear-gradient(180deg,#e6edf7,#aeb9cc);box-shadow:inset -3px -2px 0 rgba(0,0,0,.12)}.sc-mear{position:absolute;width:13px;height:13px;border-radius:50%;background:#f4b8c8;border:2px solid #e6edf7;top:-3px}.sc-mear-l{left:18px}.sc-mear-r{left:29px}.sc-mdome{position:absolute;left:26px;top:-2px;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(180,230,255,.65);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(120,200,255,.08) 60%,transparent);box-shadow:0 0 8px rgba(120,200,255,.35)}.sc-meye{position:absolute;left:35px;top:12px;width:4px;height:4px;border-radius:50%;background:#1b1b22;box-shadow:0 0 0 1px #fff}.sc-mtail{position:absolute;left:-13px;top:12px;width:18px;height:14px;border:2px solid #f4b8c8;border-right:0;border-bottom:0;border-radius:14px 0 0 0;transform-origin:100% 100%;animation:sc-mtail .6s ease-in-out infinite alternate}.sc-cbody{position:absolute;left:4px;top:12px;width:48px;height:24px;border-radius:50%;background:linear-gradient(180deg,#f6a44b,#d86f1e);box-shadow:inset -4px -3px 0 rgba(0,0,0,.12)}.sc-chead{position:absolute;left:38px;top:6px;width:26px;height:26px;border-radius:50%;background:linear-gradient(180deg,#ffc06a,#e08028)}.sc-cear{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid #e08028;top:-2px}.sc-cear-l{left:40px}.sc-cear-r{left:52px}.sc-ceye{position:absolute;left:53px;top:14px;width:4px;height:5px;border-radius:50%;background:#1b1b22;box-shadow:6px 0 0 #1b1b22,0 0 0 1px #fff}.sc-ctail{position:absolute;left:-8px;top:6px;width:18px;height:22px;border:4px solid #e08028;border-right:0;border-top:0;border-radius:0 0 0 18px;transform-origin:100% 100%;animation:sc-tail .5s ease-in-out infinite alternate}.sc-cleg{position:absolute;bottom:0;width:8px;height:14px;border-radius:4px;background:#c96418;transform-origin:50% 0;animation:sc-paw .28s ease-in-out infinite alternate}.sc-cleg-l{left:16px}.sc-cleg-r{left:40px;animation-delay:-.14s}@keyframes sc-path{0%{left:12%;top:78%}14%{left:78%;top:28%}28%{left:24%;top:16%}42%{left:66%;top:70%}56%{left:30%;top:86%}70%{left:84%;top:56%}84%{left:52%;top:14%}100%{left:12%;top:78%}}@keyframes sc-paw{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}@keyframes sc-tail{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}@keyframes sc-mtail{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}\n"
  }
 ]
