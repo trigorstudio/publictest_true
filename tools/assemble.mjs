@@ -52,6 +52,7 @@ for (const fichier of fichiers) {
     y: cell.y,
     t: contribution.type || 'ile',
     ...(contribution.variant ? { v: contribution.variant } : {}),
+    ...(Array.isArray(contribution.details) && contribution.details.length ? { d: contribution.details } : {}),
     ...(contribution.note ? { note: contribution.note } : {}),
     ...(contribution.interactions ? { interactions: contribution.interactions } : {}),
     ...(contribution.author ? { by: contribution.author } : {}),

@@ -5,6 +5,12 @@
 import {
   TILE, hash, dessineFond, dessineAnime,
 } from './pixel.js';
+import { dessineDecor } from './sprites.js';
+
+// Décors qui bougent tout seuls : ils ne sont pas peints dans la couche statique.
+const DECORS_ANIMES = new Set(['papillon', 'feu', 'phare', 'arbre', 'palmier']);
+// Effets d'interaction : 'ripple' dessine une onde, 'openPanel' affiche un texte.
+let ondes = [];
 
 const canvas = document.getElementById('world');
 const ctx = canvas.getContext('2d');
@@ -15,6 +21,7 @@ const panelContent = document.getElementById('panel-content');
 const cellTitle = document.getElementById('cell-title');
 const cellFacts = document.getElementById('cell-facts');
 const cellNote = document.getElementById('cell-note');
+const interactionEl = document.getElementById('cell-interaction');
 
 let monde = null;
 let cases = new Map();
@@ -90,6 +97,17 @@ function construitFond() {
       } else if ((c.t === 'ile' && c.v === 'palmier') || c.t === 'recif') {
         animees.push({ x, y, cel: c, dirs: null });
       }
+
+      // décors demandés par les contributions
+      const decors = Array.isArray(c?.d) ? c.d : (c?.d ? [c.d] : []);
+      if (!decors.length && c?.v) decors.push(c.v);
+      decors.forEach((nom, index) => {
+        if (DECORS_ANIMES.has(nom)) {
+          animees.push({ x, y, cel: c, dirs: null, decor: nom, index });
+        } else {
+          dessineDecor(fondCtx, x * TILE, y * TILE, nom, {});
+        }
+      });
     }
   }
 }
@@ -117,6 +135,17 @@ function rendre() {
   for (let i = 0; i < animees.length; i += 1) {
     const a = animees[i];
     dessineAnime(ctx, a.x * TILE, a.y * TILE, a.cel, hash(a.x, a.y, 1), frame, a.dirs);
+    if (a.decor) dessineDecorAnime(ctx, a, frame);
+  }
+
+  // 3) les ondes cliquées, qui s'effacent toutes seules
+  const maintenant = performance.now();
+  ondes = ondes.filter((o) => maintenant - o.debut < 900);
+  for (const onde of ondes) {
+    const age = (maintenant - onde.debut) / 900;
+    ctx.strokeStyle = `rgba(207,234,245,${(1 - age).toFixed(2)})`;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(onde.x * TILE + age * 6, onde.y * TILE + age * 6, TILE * (1 - age * 0.6), TILE * (1 - age * 0.6));
   }
 
   // 3) liserés de survol et de sélection
@@ -133,6 +162,25 @@ function rendre() {
   trace(selection, '#f2c14e', 2);
   if (survol && (!selection || survol.x !== selection.x || survol.y !== selection.y)) {
     trace(survol, '#ffffff88', 1);
+  }
+}
+
+// Animations de décor : papillon qui volette, feu qui tremble, phare qui clignote.
+function dessineDecorAnime(ctx, a, frame) {
+  const ox = a.x * TILE;
+  const oy = a.y * TILE;
+  const h = hash(a.x, a.y, 3);
+  if (a.decor === 'papillon') {
+    const phase = (frame + Math.floor(h * 4)) % 4;
+    const dx = [-2, 0, 2, 0][phase];
+    const dy = [-2, -1, 0, -1][phase];
+    dessineDecor(ctx, ox + dx, oy + dy, 'papillon', {});
+  } else if (a.decor === 'feu') {
+    dessineDecor(ctx, ox, oy, 'feu', { eclat: frame % 2 === 0 });
+  } else if (a.decor === 'phare') {
+    dessineDecor(ctx, ox, oy, 'phare', { eclat: frame % 2 === 1 });
+  } else if (a.decor === 'arbre' || a.decor === 'palmier') {
+    dessineDecor(ctx, ox, oy, a.decor, { balance: frame % 2 });
   }
 }
 
@@ -201,7 +249,18 @@ canvas.addEventListener('mouseleave', () => {
 
 canvas.addEventListener('click', (evt) => {
   const cell = caseDepuisEvent(evt);
-  if (cell) selectionne(cell);
+  if (!cell) return;
+  const c = cases.get(`${cell.x},${cell.y}`);
+  const interactions = Array.isArray(c?.interactions) ? c.interactions : [];
+  const panneau = interactions.find((i) => i.do === 'openPanel');
+  const onde = interactions.find((i) => i.do === 'ripple');
+  interactionEl.hidden = !panneau;
+  interactionEl.textContent = panneau?.text || '';
+  if (onde || panneau) {
+    ondes.push({ x: cell.x, y: cell.y, debut: performance.now() });
+    rendre();
+  }
+  selectionne(cell);
 });
 
 // animation : 4 images par seconde suffisent pour l'écume et les palmes
