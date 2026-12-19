@@ -1,0 +1,10 @@
+{
+  "name": "Météore attractif",
+  "cell": {
+    "x": 31,
+    "y": 8
+  },
+  "scope": "cell",
+  "author": "contributeur-web",
+  "note": "un artefact qui attire les météores dans un rayon autourn les meteores s'écrasent et desactivent les cases sur lesquelles elles tombent pendant 5 sec"
+}
