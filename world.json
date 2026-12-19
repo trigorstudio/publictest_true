@@ -354,7 +354,9 @@
    "x": 31,
    "y": 8,
    "t": "ile",
-   "v": "hutte"
+   "v": "hutte",
+   "occupied": true,
+   "by": "case-31-8"
   },
   {
    "x": 32,
@@ -387,6 +389,13 @@
    "x": 19,
    "y": 9,
    "t": "sable"
+  },
+  {
+   "x": 26,
+   "y": 9,
+   "t": "ile",
+   "occupied": true,
+   "by": "case-26-9"
   },
   {
    "x": 28,
@@ -871,9 +880,9 @@
    "t": "sable"
   }
  ],
- "assembledAt": "2026-12-19T19:36:30.528Z",
+ "assembledAt": "2026-12-19T19:51:24.560Z",
  "contributions": {
-  "total": 2,
+  "total": 5,
   "ignorees": []
  }
 }

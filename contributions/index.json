@@ -1,5 +1,35 @@
 [
  {
+  "slug": "case-26-9",
+  "name": "océan infini",
+  "cell": {
+   "x": 26,
+   "y": 9
+  },
+  "scope": "world",
+  "html": "<div class=\"océan\"><div class=\"vague\"></div><div class=\"vague2\"></div></div>\n",
+  "css": "/* océan infini */\n.océan {width:100vw;height:100vh;background:#1a5fb4;position:relative;overflow:hidden}.vague{position:absolute;bottom:20%;left:-10%;width:120%;height:15%;background:#4a9fe0;border-radius:50%;animation:vague 8s infinite linear}.vague2{position:absolute;bottom:30%;left:-5%;width:130%;height:10%;background:#3a8fd0;border-radius:50%;animation:vague2 6s infinite linear}@keyframes vague{0%{transform:translateX(0)}100%{transform:translateX(100px)}}@keyframes vague2{0%{transform:translateX(0)}100%{transform:translateX(-100px)}}\n"
+ },
+ {
+  "slug": "case-31-8",
+  "name": "Météore attractif",
+  "cell": {
+   "x": 31,
+   "y": 8
+  },
+  "scope": "cell",
+  "html": "<div class=\"meteor-attractor\"><div class=\"meteor\"></div><div class=\"impact\"></div></div>\n",
+  "css": "/* Météore attractif */\n.meteor-attractor { position: relative; width: 100%; height: 100%; } .meteor { position: absolute; width: 20px; height: 20px; background: radial-gradient(circle, #ff9900, #ff0000); border-radius: 50%; box-shadow: 0 0 10px #ff5500; animation: fall 3s linear infinite; } .impact { position: absolute; width: 40px; height: 40px; background: radial-gradient(circle, #ffff00, #ff5500); border-radius: 50%; opacity: 0; animation: impact 0.5s ease-out; } @keyframes fall { 0% { top: -20px; left: 50%; transform: translateX(-50%); } 100% { top: 100%; left: 50%; transform: translateX(-50%); } } @keyframes impact { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }\n"
+ },
+ {
+  "slug": "crabe",
+  "name": "Crabe Traverseur",
+  "cell": null,
+  "scope": "world",
+  "html": "<div class=\"crabe-container\"><div class=\"crabe\"><div class=\"pinces\"></div><div class=\"corps\"></div></div></div>\n",
+  "css": "/* Crabe Traverseur */\n.crabe-container { width: 100%; height: 100px; overflow: hidden; position: relative; background: linear-gradient(to bottom, #f5deb3 0%, #f5deb3 50%, #8b4513 50%, #8b4513 100%); } .crabe { position: absolute; left: -100px; top: 30px; animation: traverser 8s linear infinite; } .pinces { width: 40px; height: 20px; background: #ff4500; border-radius: 50% 50% 0 0; position: absolute; top: 10px; left: 0; animation: agiterPince 0.5s infinite alternate; } .corps { width: 60px; height: 40px; background: #ff4500; border-radius: 50% 50% 50% 50%; position: absolute; top: 0; left: 30px; } .crabe .pinces:nth-child(1) { left: 0; } .crabe .pinces:nth-child(2) { right: 0; transform: scaleX(-1); } @keyframes traverser { 0% { left: -100px; } 100% { left: calc(100vw + 100px); } } @keyframes agiterPince { 0% { transform: rotate(-20deg); } 100% { transform: rotate(20deg); } }\n"
+ },
+ {
   "slug": "maison",
   "name": "La maison a papillons",
   "cell": {
