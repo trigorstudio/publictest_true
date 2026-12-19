@@ -34,10 +34,8 @@ for (const fichier of fichiers) {
   // par l'archipel de base ET du même type, on n'ajoute que ses métadonnées (note,
   // interactions, auteur) : c'est additif. Si le type diffère, on refuse de l'appliquer.
   if (existante && dansBase) {
-    if ((contribution.type || 'ile') !== existante.t) {
-      ignorees.push(`${fichier} (terrain ${existante.t} != ${contribution.type})`);
-      continue;
-    }
+    // Le terrain appartient à l'archipel : une contribution ne le change pas. Mais elle peut
+    // l'habiller (décors, note, interactions) — c'est additif, donc accepté.
     cells.set(cle, {
       ...existante,
       ...(contribution.note ? { note: contribution.note } : {}),
