@@ -175,7 +175,9 @@ function selectionne(cell) {
     bouton.setAttribute('context', JSON.stringify({
       cell: { x: c.x, y: c.y },
       name: `Case ${c.x},${c.y}`,
-      description: LIBELLES[c.t] || c.t,
+      // On ne décrit l'occupant que s'il existe : décrire « océan libre » comme un état
+      // de la case brouille le modèle chargé de proposer la contribution.
+      ...(cases.has(`${c.x},${c.y}`) ? { description: LIBELLES[c.t] || c.t } : { state: 'libre' }),
       path: 'contributions/{x},{y}.json',
     }));
   }
