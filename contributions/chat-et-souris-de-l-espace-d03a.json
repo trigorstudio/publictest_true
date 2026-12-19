@@ -1,0 +1,6 @@
+{
+  "name": "chat et souris de l'espace",
+  "scope": "cell",
+  "author": "contributeur-web",
+  "note": "rajoute une souris de l'espace qui bouge partout, le chat la poursuis"
+}
