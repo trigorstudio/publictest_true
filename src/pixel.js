@@ -149,4 +149,76 @@ export function dessineRecif(ctx, ox, oy, h, frame) {
   if ((frame + Math.floor(h * 5)) % 3 === 0) p(6, 4, PALETTE.ecume);
 }
 
+// --- rendu en deux couches (fond statique + animation) ---------------------
+// Le fond est dessiné une seule fois dans un canvas hors écran, puis recopié à chaque
+// image ; seuls les pixels vivants (eau, écume, palmes) sont redessinés par-dessus.
+// Sans ça, la boucle repeignait 960 tuiles × ~30 rectangles quatre fois par seconde.
+
+function fondOcean(p, ox, oy, h) {
+  rect(p, 0, 0, TILE, TILE, PALETTE.ocean);
+  const teinte = h > 0.55 ? PALETTE.oceanFonce : PALETTE.oceanClair;
+  for (let k = 0; k < 3; k += 1) {
+    const x = Math.floor(hash(ox, oy, k) * 13);
+    const y = Math.floor(hash(ox, oy, k + 10) * 13);
+    rect(p, x, y, 3, 1, teinte);
+  }
+}
+
+export function dessineFond(ctx, ox, oy, cel, h) {
+  const p = peintre(ctx, ox, oy);
+  if (!cel || cel.t === 'ocean') { fondOcean(p, ox, oy, h); return; }
+  if (cel.t === 'sable') { dessineSable(ctx, ox, oy, h); return; }
+  if (cel.t === 'recif') {
+    rect(p, 0, 0, TILE, TILE, PALETTE.ocean);
+    const forme = [
+      [3, 6], [4, 6], [5, 6], [6, 6], [7, 6], [8, 6],
+      [4, 5], [5, 5], [6, 5], [7, 5], [9, 7], [2, 7],
+    ];
+    forme.forEach(([x, y], i) => p(x, y, i % 3 === 0 ? PALETTE.recifClair : PALETTE.recif));
+    rect(p, 4, 8, 4, 1, PALETTE.recifOmbre);
+    return;
+  }
+  if (cel.t === 'ile') {
+    rect(p, 0, 0, TILE, TILE, PALETTE.herbe);
+    for (let k = 0; k < 7; k += 1) {
+      const x = Math.floor(hash(ox, oy, k + 40) * TILE);
+      const y = Math.floor(hash(ox, oy, k + 50) * TILE);
+      p(x, y, hash(ox, oy, k) > 0.5 ? PALETTE.herbeSombre : PALETTE.herbeClair);
+    }
+    if (cel.v === 'rocher') dessineRocher(ctx, ox + 5, oy + 6);
+    else if (cel.v === 'hutte') dessineHutte(ctx, ox + 3, oy + 4, h);
+    return;
+  }
+  fondOcean(p, ox, oy, h);
+}
+
+// dirs = {n,s,e,o} : la case voisine est-elle terrestre (pour l'écume)
+export function dessineAnime(ctx, ox, oy, cel, h, frame, dirs) {
+  const p = peintre(ctx, ox, oy);
+
+  if (!cel || cel.t === 'ocean') {
+    const phase = (frame + Math.floor(h * 4)) % 4;
+    const sy = 3 + ((phase * 3) % 11);
+    const sx = 2 + Math.floor(hash(ox, oy, 7) * 11);
+    p(sx, sy, PALETTE.ecume);
+    if (phase % 2 === 0) p(sx + 2, sy, '#9fd0e4');
+
+    if (dirs && (dirs.n || dirs.s || dirs.e || dirs.o)) {
+      const clignote = frame % 3 !== 0;
+      if (dirs.n) for (let x = 0; x < TILE; x += 2) if (clignote || x % 4) p(x, 0, PALETTE.ecume);
+      if (dirs.s) for (let x = 1; x < TILE; x += 2) if (clignote || x % 4) p(x, TILE - 1, PALETTE.ecume);
+      if (dirs.o) for (let y = 0; y < TILE; y += 2) if (clignote || y % 4) p(0, y, PALETTE.ecume);
+      if (dirs.e) for (let y = 1; y < TILE; y += 2) if (clignote || y % 4) p(TILE - 1, y, PALETTE.ecume);
+    }
+    return;
+  }
+
+  if (cel.t === 'recif' && (frame + Math.floor(h * 5)) % 3 === 0) p(6, 4, PALETTE.ecume);
+
+  if (cel.t === 'ile' && cel.v === 'palmier') {
+    // le fond statique est recopié avant, donc l'ancienne position des palmes disparaît
+    dessinePalmier(ctx, ox + 4, oy + 3, (frame + Math.floor(h * 3)) % 2, h);
+  }
+}
+
 export { PALETTE };

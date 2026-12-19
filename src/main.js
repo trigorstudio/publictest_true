@@ -3,7 +3,7 @@
 // le navigateur l'agrandit en nearest-neighbour via image-rendering: pixelated.
 
 import {
-  TILE, hash, dessineOcean, dessineEcume, dessineSable, dessineIle, dessineRecif,
+  TILE, hash, dessineFond, dessineAnime,
 } from './pixel.js';
 
 const canvas = document.getElementById('world');
@@ -21,6 +21,13 @@ let cases = new Map();
 let frame = 0;
 let survol = null;
 let selection = null;
+
+// fond statique peint une seule fois, recopié à chaque image
+let fond = null;
+let fondCtx = null;
+// cases qui bougent : évite de parcourir les 960 tuiles à chaque image
+let animees = [];
+let cotes = new Map();
 
 const LIBELLES = {
   ocean: 'océan libre',
@@ -50,9 +57,41 @@ function charge() {
       (data.cells || []).forEach((c) => cases.set(`${c.x},${c.y}`, { ...c, t: c.t || 'ocean' }));
       canvas.width = data.grid.w * TILE;
       canvas.height = data.grid.h * TILE;
+      construitFond();
       afficheStats();
       rendre();
     });
+}
+
+// Peint une seule fois tout ce qui ne bouge pas, plus la liste des cases animées.
+function construitFond() {
+  const { w, h } = monde.grid;
+  fond = document.createElement('canvas');
+  fond.width = canvas.width;
+  fond.height = canvas.height;
+  fondCtx = fond.getContext('2d');
+  animees = [];
+  cotes = new Map();
+
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      const c = cases.get(`${x},${y}`) || null;
+      dessineFond(fondCtx, x * TILE, y * TILE, c, hash(x, y, 1));
+
+      if (!c || c.t === 'ocean') {
+        const dirs = {
+          n: estTerrestre(cases.get(`${x},${y - 1}`)),
+          s: estTerrestre(cases.get(`${x},${y + 1}`)),
+          e: estTerrestre(cases.get(`${x + 1},${y}`)),
+          o: estTerrestre(cases.get(`${x - 1},${y}`)),
+        };
+        cotes.set(`${x},${y}`, dirs);
+        animees.push({ x, y, cel: c, dirs });
+      } else if ((c.t === 'ile' && c.v === 'palmier') || c.t === 'recif') {
+        animees.push({ x, y, cel: c, dirs: null });
+      }
+    }
+  }
 }
 
 function afficheStats() {
@@ -70,39 +109,17 @@ function afficheStats() {
 }
 
 function rendre() {
-  const { w, h } = monde.grid;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!fond) return;
+  // 1) on recopie le fond statique d'un seul coup
+  ctx.drawImage(fond, 0, 0);
 
-  for (let y = 0; y < h; y += 1) {
-    for (let x = 0; x < w; x += 1) {
-      const ox = x * TILE;
-      const oy = y * TILE;
-      const hh = hash(x, y, 1);
-      const c = cases.get(`${x},${y}`);
-
-      dessineOcean(ctx, ox, oy, hh, frame);
-
-      if (c) {
-        if (c.t === 'sable') dessineSable(ctx, ox, oy, hh);
-        else if (c.t === 'ile') dessineIle(ctx, ox, oy, hh, c.v, frame);
-        else if (c.t === 'recif') dessineRecif(ctx, ox, oy, hh, frame);
-        else if (c.t === 'ocean') { /* océan déclaré : rien de plus */ }
-      }
-
-      // écume : la case d'océan touche-t-elle de la terre ?
-      if (!estTerrestre(c)) {
-        const dirs = {
-          n: estTerrestre(cases.get(`${x},${y - 1}`)),
-          s: estTerrestre(cases.get(`${x},${y + 1}`)),
-          e: estTerrestre(cases.get(`${x + 1},${y}`)),
-          o: estTerrestre(cases.get(`${x - 1},${y}`)),
-        };
-        if (dirs.n || dirs.s || dirs.e || dirs.o) dessineEcume(ctx, ox, oy, dirs, frame);
-      }
-    }
+  // 2) puis seulement les pixels vivants
+  for (let i = 0; i < animees.length; i += 1) {
+    const a = animees[i];
+    dessineAnime(ctx, a.x * TILE, a.y * TILE, a.cel, hash(a.x, a.y, 1), frame, a.dirs);
   }
 
-  // liserés de survol et de sélection
+  // 3) liserés de survol et de sélection
   const trace = (cell, couleur, epaisseur) => {
     if (!cell) return;
     ctx.fillStyle = couleur;
@@ -175,6 +192,7 @@ canvas.addEventListener('click', (evt) => {
 
 // animation : 4 images par seconde suffisent pour l'écume et les palmes
 setInterval(() => {
+  if (document.hidden) return;                  // on ne peint pas un onglet invisible
   frame = (frame + 1) % 4;
   if (monde) rendre();
 }, 250);
