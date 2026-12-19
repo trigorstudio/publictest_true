@@ -1,0 +1,51 @@
+{
+  "cell": {
+    "x": 32,
+    "y": 8
+  },
+  "type": "ile",
+  "variant": "hutte",
+  "note": "Une petite maison à papillons posée sur l'île : un papillon part explorer toute la carte puis revient s'y poser de temps en temps.",
+  "interactions": [
+    {
+      "on": "hover",
+      "do": "sway"
+    },
+    {
+      "on": "click",
+      "do": "openPanel",
+      "text": "Maison à papillons : ouvre l'observatoire pour suivre le papillon qui vole d'île en île et revient ici se reposer."
+    }
+  ],
+  "author": "contributeur-web",
+  "context": {
+    "cell": {
+      "x": 32,
+      "y": 8
+    },
+    "name": "Case 32,8",
+    "description": "île",
+    "path": "contributions/{x},{y}.json"
+  },
+  "manifest": {
+    "adds": "Une petite maison à papillons posée sur l'île : un papillon part explorer toute la carte puis revient s'y poser de temps",
+    "permissions": [
+      "draw"
+    ],
+    "files": [
+      "contributions/32,8.json"
+    ],
+    "texts": [
+      "Une petite maison à papillons posée sur l'île : un papillon part explorer toute la carte puis revient s'y poser de temps en temps.",
+      "Maison à papillons : ouvre l'observatoire pour suivre le papillon qui vole d'île en île et revient ici se reposer."
+    ],
+    "model": "deepseek/deepseek-v4.1-flash",
+    "intention": "un papillon qui vole partout sur la map et revient parfois dans sa maison papillon"
+  },
+  "files": [
+    {
+      "path": "contributions/32,8.json",
+      "content": "{\n  \"cell\": {\n    \"x\": 32,\n    \"y\": 8\n  },\n  \"type\": \"ile\",\n  \"variant\": \"hutte\",\n  \"note\": \"Une petite maison à papillons posée sur l'île : un papillon part explorer toute la carte puis revient s'y poser de temps en temps.\",\n  \"interactions\": [\n    {\n      \"on\": \"hover\",\n      \"do\": \"sway\"\n    },\n    {\n      \"on\": \"click\",\n      \"do\": \"openPanel\",\n      \"text\": \"Maison à papillons : ouvre l'observatoire pour suivre le papillon qui vole d'île en île et revient ici se reposer.\"\n    }\n  ],\n  \"author\": \"contributeur-web\",\n  \"context\": {\n    \"cell\": {\n      \"x\": 32,\n      \"y\": 8\n    },\n    \"name\": \"Case 32,8\",\n    \"description\": \"île\",\n    \"path\": \"contributions/{x},{y}.json\"\n  },\n  \"manifest\": {\n    \"adds\": \"Une petite maison à papillons posée sur l'île : un papillon part explorer toute la carte puis revient s'y poser de temps\",\n    \"permissions\": [\n      \"draw\"\n    ],\n    \"files\": [\n      \"contributions/32,8.json\"\n    ],\n    \"texts\": [\n      \"Une petite maison à papillons posée sur l'île : un papillon part explorer toute la carte puis revient s'y poser de temps en temps.\",\n      \"Maison à papillons : ouvre l'observatoire pour suivre le papillon qui vole d'île en île et revient ici se reposer.\"\n    ],\n    \"model\": \"deepseek/deepseek-v4.1-flash\",\n    \"intention\": \"un papillon qui vole partout sur la map et revient parfois dans sa maison papillon\"\n  }\n}"
+    }
+  ]
+}
