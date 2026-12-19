@@ -1,275 +1,212 @@
-// Rendu de l'archipel : une grille 2D vue du dessus, en pixel art procédural.
-// Aucune dépendance. Le canvas est en résolution logique (1 px = 1 pixel de tuile),
-// le navigateur l'agrandit en nearest-neighbour via image-rendering: pixelated.
+// Une case = un élément HTML. Les contributions sont du HTML + CSS libres, injectés
+// par-dessus la grille : elles peuvent tenir sur une case ou se promener sur toute la
+// carte. Aucun moteur de rendu, aucun catalogue imposé.
 
-import {
-  TILE, hash, dessineFond, dessineAnime,
-} from './pixel.js';
-import { dessineDecor } from './sprites.js';
-
-// Décors qui bougent tout seuls : ils ne sont pas peints dans la couche statique.
-const DECORS_ANIMES = new Set(['papillon', 'feu', 'phare', 'arbre', 'palmier']);
-// Effets d'interaction : 'ripple' dessine une onde, 'openPanel' affiche un texte.
-let ondes = [];
-
-const canvas = document.getElementById('world');
-const ctx = canvas.getContext('2d');
 const statsEl = document.getElementById('stats');
 const hintEl = document.getElementById('hint');
+const stageEl = document.getElementById('stage');
+const worldEl = document.getElementById('world');
+const contribsEl = document.getElementById('contribs');
 const panelEmpty = document.getElementById('panel-empty');
 const panelContent = document.getElementById('panel-content');
 const cellTitle = document.getElementById('cell-title');
 const cellFacts = document.getElementById('cell-facts');
-const cellNote = document.getElementById('cell-note');
-const interactionEl = document.getElementById('cell-interaction');
+const cellContribs = document.getElementById('cell-contribs');
+
+const LIBELLES = { ocean: 'océan libre', sable: 'sable', ile: 'île', recif: 'récif' };
 
 let monde = null;
 let cases = new Map();
-let frame = 0;
-let survol = null;
+let contributions = [];
 let selection = null;
 
-// fond statique peint une seule fois, recopié à chaque image
-let fond = null;
-let fondCtx = null;
-// cases qui bougent : évite de parcourir les 960 tuiles à chaque image
-let animees = [];
-let cotes = new Map();
-
-const LIBELLES = {
-  ocean: 'océan libre',
-  sable: 'sable',
-  ile: 'île',
-  recif: 'récif',
-};
-
-const NOTES = {
-  ocean: 'Case d’océan libre : on peut y poser une île, un récif, une épave, un phare — '
-    + 'tant que ça raconte quelque chose de l’archipel.',
-  sable: 'Bord de mer : on peut prolonger l’île, ajouter une jetée, une barque, des empreintes.',
-  ile: 'Terre ferme : on peut y ajouter un arbre, une hutte, un feu de camp, un animal.',
-  recif: 'Récif : on peut l’étendre, y mettre des poissons, une ancre, une statue engloutie.',
-};
-
-function estTerrestre(c) {
-  return c && c.t !== 'ocean';
-}
-
-function charge() {
-  return fetch('world.json', { cache: 'no-store' })
-    .then((r) => r.json())
-    .then((data) => {
-      monde = data;
-      cases = new Map();
-      (data.cells || []).forEach((c) => cases.set(`${c.x},${c.y}`, { ...c, t: c.t || 'ocean' }));
-      canvas.width = data.grid.w * TILE;
-      canvas.height = data.grid.h * TILE;
-      construitFond();
-      afficheStats();
-      rendre();
+// --- nettoyage : on accepte du HTML, jamais du script ------------------------
+function nettoieHtml(html) {
+  const t = document.createElement('template');
+  t.innerHTML = String(html || '');
+  t.content.querySelectorAll('script, iframe, object, embed, link, meta, base').forEach((n) => n.remove());
+  t.content.querySelectorAll('*').forEach((n) => {
+    [...n.attributes].forEach((a) => {
+      const nom = a.name.toLowerCase();
+      const valeur = String(a.value || '').toLowerCase();
+      if (nom.startsWith('on')) n.removeAttribute(a.name);
+      else if ((nom === 'href' || nom === 'src' || nom === 'action') && valeur.includes('javascript:')) n.removeAttribute(a.name);
+      else if (/https?:\/\//.test(valeur)) n.removeAttribute(a.name);
     });
+  });
+  return t.innerHTML;
 }
 
-// Peint une seule fois tout ce qui ne bouge pas, plus la liste des cases animées.
-function construitFond() {
-  const { w, h } = monde.grid;
-  fond = document.createElement('canvas');
-  fond.width = canvas.width;
-  fond.height = canvas.height;
-  fondCtx = fond.getContext('2d');
-  animees = [];
-  cotes = new Map();
+// --- CSS : on préfixe les sélecteurs pour que les contributions ne se marchent pas dessus
+function scopedCss(css, prefixe) {
+  const source = String(css || '');
+  let sortie = '';
+  let i = 0;
+  while (i < source.length) {
+    const at = source.indexOf('@', i);
+    const ouvrante = source.indexOf('{', i);
+    if (ouvrante === -1) { sortie += source.slice(i); break; }
+    if (at !== -1 && at < ouvrante) {
+      // @keyframes, @media… : on garde l'at-rule telle quelle
+      const nom = /^@[\w-]+/.exec(source.slice(at))[0];
+      if (nom === '@media' || nom === '@supports') {
+        const fin = source.indexOf('}', ouvrante);
+        const interieur = source.slice(ouvrante + 1, fin);
+        sortie += `${nom} ${source.slice(at + nom.length, ouvrante).trim()} {${scopedCss(interieur, prefixe)}}`;
+        i = fin + 1;
+        continue;
+      }
+      // @keyframes et autres : bloc conservé intégralement
+      let profondeur = 0;
+      let j = ouvrante;
+      for (; j < source.length; j += 1) {
+        if (source[j] === '{') profondeur += 1;
+        else if (source[j] === '}') { profondeur -= 1; if (profondeur === 0) break; }
+      }
+      sortie += source.slice(at, j + 1);
+      i = j + 1;
+      continue;
+    }
+    const selecteurs = source.slice(i, ouvrante).trim();
+    const fermante = source.indexOf('}', ouvrante);
+    if (fermante === -1) { sortie += source.slice(i); break; }
+    const corps = source.slice(ouvrante + 1, fermante);
+    const prefixes = selecteurs.split(',').map((s) => {
+      const propre = s.trim().replace(/^:root$/, ':root');
+      if (!propre) return '';
+      if (propre.startsWith('@')) return propre;
+      return `${prefixe} ${propre}`;
+    }).filter(Boolean).join(', ');
+    sortie += `${prefixes} {${corps}}`;
+    i = fermante + 1;
+  }
+  return sortie;
+}
 
+// --- construction de la grille ---------------------------------------------
+function construitGrille() {
+  const { w, h } = monde.grid;
+  worldEl.style.setProperty('--cols', w);
+  worldEl.style.setProperty('--rows', h);
+  worldEl.textContent = '';
+  const frag = document.createDocumentFragment();
   for (let y = 0; y < h; y += 1) {
     for (let x = 0; x < w; x += 1) {
-      const c = cases.get(`${x},${y}`) || null;
-      dessineFond(fondCtx, x * TILE, y * TILE, c, hash(x, y, 1));
-
-      if (!c || c.t === 'ocean') {
-        const dirs = {
-          n: estTerrestre(cases.get(`${x},${y - 1}`)),
-          s: estTerrestre(cases.get(`${x},${y + 1}`)),
-          e: estTerrestre(cases.get(`${x + 1},${y}`)),
-          o: estTerrestre(cases.get(`${x - 1},${y}`)),
-        };
-        cotes.set(`${x},${y}`, dirs);
-        animees.push({ x, y, cel: c, dirs });
-      } else if ((c.t === 'ile' && c.v === 'palmier') || c.t === 'recif') {
-        animees.push({ x, y, cel: c, dirs: null });
-      }
-
-      // décors demandés par les contributions
-      const decors = Array.isArray(c?.d) ? c.d : (c?.d ? [c.d] : []);
-      if (!decors.length && c?.v) decors.push(c.v);
-      decors.forEach((nom, index) => {
-        if (DECORS_ANIMES.has(nom)) {
-          animees.push({ x, y, cel: c, dirs: null, decor: nom, index });
-        } else {
-          dessineDecor(fondCtx, x * TILE, y * TILE, nom, {});
-        }
-      });
+      const c = cases.get(`${x},${y}`);
+      const div = document.createElement('div');
+      div.className = `cell t-${(c && c.t) || 'ocean'}`;
+      div.dataset.x = String(x);
+      div.dataset.y = String(y);
+      if (c && c.by) div.dataset.by = c.by;
+      frag.append(div);
     }
   }
+  worldEl.append(frag);
 }
 
+function celluleAt(x, y) {
+  return worldEl.children[y * monde.grid.w + x] || null;
+}
+
+// --- injection des contributions -------------------------------------------
+function injecteContributions() {
+  contribsEl.textContent = '';
+  contributions.forEach((c, index) => {
+    const id = `contrib-${c.slug.replace(/[^a-z0-9-]/gi, '-').toLowerCase()}`;
+    const style = document.createElement('style');
+    style.textContent = scopedCss(c.css, `.${id}`);
+    document.head.append(style);
+
+    const boite = document.createElement('div');
+    boite.className = `contrib ${id} ${c.scope === 'world' ? 'world-scope' : 'cell-scope'}`;
+    boite.innerHTML = nettoieHtml(c.html);
+
+    if (c.scope === 'world') {
+      // posé sur toute la carte : son CSS peut le promener d'un bout à l'autre
+      contribsEl.append(boite);
+    } else {
+      const cible = c.cell ? celluleAt(c.cell.x, c.cell.y) : null;
+      const hote = cible || (worldEl.children[index % worldEl.children.length] || null);
+      if (hote) hote.append(boite);
+    }
+  });
+}
+
+// --- statistiques et panneau ------------------------------------------------
 function afficheStats() {
   const total = monde.grid.w * monde.grid.h;
-  const pris = cases.size;
   const parType = {};
   cases.forEach((c) => { parType[c.t] = (parType[c.t] || 0) + 1; });
+  const libres = total - cases.size;
   statsEl.innerHTML = [
-    `<span><strong>${total}</strong> cases</span>`,
-    `<span><strong>${pris}</strong> habitées (${Math.round((pris / total) * 100)} %)</span>`,
-    `<span><strong>${total - pris}</strong> libres à compléter</span>`,
-    `<span>grille ${monde.grid.w}×${monde.grid.h}</span>`,
+    `<span><strong>${total}</strong> cases HTML</span>`,
+    `<span><strong>${contributions.length}</strong> contribution(s)</span>`,
+    `<span><strong>${cases.size}</strong> cases habitées</span>`,
+    `<span><strong>${libres}</strong> libres</span>`,
     Object.entries(parType).map(([t, n]) => `<span>${LIBELLES[t] || t} : <strong>${n}</strong></span>`).join(''),
+    `<span>grille ${monde.grid.w}×${monde.grid.h}</span>`,
   ].join('');
 }
 
-function rendre() {
-  if (!fond) return;
-  // 1) on recopie le fond statique d'un seul coup
-  ctx.drawImage(fond, 0, 0);
-
-  // 2) puis seulement les pixels vivants
-  for (let i = 0; i < animees.length; i += 1) {
-    const a = animees[i];
-    dessineAnime(ctx, a.x * TILE, a.y * TILE, a.cel, hash(a.x, a.y, 1), frame, a.dirs);
-    if (a.decor) dessineDecorAnime(ctx, a, frame);
-  }
-
-  // 3) les ondes cliquées, qui s'effacent toutes seules
-  const maintenant = performance.now();
-  ondes = ondes.filter((o) => maintenant - o.debut < 900);
-  for (const onde of ondes) {
-    const age = (maintenant - onde.debut) / 900;
-    ctx.strokeStyle = `rgba(207,234,245,${(1 - age).toFixed(2)})`;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(onde.x * TILE + age * 6, onde.y * TILE + age * 6, TILE * (1 - age * 0.6), TILE * (1 - age * 0.6));
-  }
-
-  // 3) liserés de survol et de sélection
-  const trace = (cell, couleur, epaisseur) => {
-    if (!cell) return;
-    ctx.fillStyle = couleur;
-    const x = cell.x * TILE;
-    const y = cell.y * TILE;
-    ctx.fillRect(x, y, TILE, epaisseur);
-    ctx.fillRect(x, y + TILE - epaisseur, TILE, epaisseur);
-    ctx.fillRect(x, y, epaisseur, TILE);
-    ctx.fillRect(x + TILE - epaisseur, y, epaisseur, TILE);
-  };
-  trace(selection, '#f2c14e', 2);
-  if (survol && (!selection || survol.x !== selection.x || survol.y !== selection.y)) {
-    trace(survol, '#ffffff88', 1);
-  }
-}
-
-// Animations de décor : papillon qui volette, feu qui tremble, phare qui clignote.
-function dessineDecorAnime(ctx, a, frame) {
-  const ox = a.x * TILE;
-  const oy = a.y * TILE;
-  const h = hash(a.x, a.y, 3);
-  if (a.decor === 'papillon') {
-    const phase = (frame + Math.floor(h * 4)) % 4;
-    const dx = [-2, 0, 2, 0][phase];
-    const dy = [-2, -1, 0, -1][phase];
-    dessineDecor(ctx, ox + dx, oy + dy, 'papillon', {});
-  } else if (a.decor === 'feu') {
-    dessineDecor(ctx, ox, oy, 'feu', { eclat: frame % 2 === 0 });
-  } else if (a.decor === 'phare') {
-    dessineDecor(ctx, ox, oy, 'phare', { eclat: frame % 2 === 1 });
-  } else if (a.decor === 'arbre' || a.decor === 'palmier') {
-    dessineDecor(ctx, ox, oy, a.decor, { balance: frame % 2 });
-  }
-}
-
-function caseDepuisEvent(evt) {
-  const r = canvas.getBoundingClientRect();
-  const echelle = canvas.width / r.width;
-  const px = (evt.clientX - r.left) * echelle;
-  const py = (evt.clientY - r.top) * echelle;
-  const x = Math.floor(px / TILE);
-  const y = Math.floor(py / TILE);
-  if (x < 0 || y < 0 || x >= monde.grid.w || y >= monde.grid.h) return null;
-  return { x, y };
-}
-
-function selectionne(cell) {
-  selection = cell;
-  const c = cases.get(`${cell.x},${cell.y}`) || { x: cell.x, y: cell.y, t: 'ocean' };
-  const libre = !cases.has(`${cell.x},${cell.y}`);
+function selectionne(x, y) {
+  selection = { x, y };
+  [...worldEl.children].forEach((el) => el.classList.toggle('sel', +el.dataset.x === x && +el.dataset.y === y));
+  const c = cases.get(`${x},${y}`);
   panelEmpty.hidden = true;
   panelContent.hidden = false;
-  cellTitle.textContent = `Case (${c.x}, ${c.y})`;
+  cellTitle.textContent = `Case (${x}, ${y})`;
 
   const lignes = [
-    ['type', LIBELLES[c.t] || c.t],
-    ['état', libre ? 'libre — personne ne l’a encore prise' : 'déclarée'],
+    ['terrain', LIBELLES[c?.t] || c?.t || 'océan'],
+    ['état', c ? 'déclarée' : 'libre — rien dessus pour l’instant'],
   ];
-  if (c.v) lignes.push(['détail', c.v]);
-  if (c.by) lignes.push(['auteur', c.by]);
-  if (c.at) lignes.push(['ajoutée le', String(c.at).slice(0, 10)]);
-  cellFacts.innerHTML = lignes
-    .map(([k, v]) => `<dt>${k}</dt><dd>${String(v)}</dd>`)
-    .join('');
+  if (c?.by) lignes.push(['contribution', c.by]);
+  cellFacts.innerHTML = lignes.map(([k, v]) => `<dt>${k}</dt><dd>${String(v)}</dd>`).join('');
 
-  cellNote.textContent = c.note || NOTES[c.t] || NOTES.ocean;
+  const ici = contributions.filter((co) => co.cell && co.cell.x === x && co.cell.y === y);
+  const mondiales = contributions.filter((co) => co.scope === 'world');
+  cellContribs.innerHTML = [
+    ...ici.map((co) => `<p class="attach">Sur cette case : <strong>${co.name}</strong></p>`),
+    ...mondiales.slice(0, 3).map((co) => `<p class="attach muted">Sur toute la carte : ${co.name}</p>`),
+  ].join('') || '<p class="muted">Aucune contribution ici pour le moment.</p>';
 
-  // On transmet au protocole les données de la case : TRUE ne connaît pas ce monde,
-  // c'est le projet qui décide quoi envoyer.
   const bouton = document.querySelector('true-connect');
   if (bouton) {
     bouton.setAttribute('context', JSON.stringify({
-      cell: { x: c.x, y: c.y },
-      name: `Case ${c.x},${c.y}`,
-      // On ne décrit l'occupant que s'il existe : décrire « océan libre » comme un état
-      // de la case brouille le modèle chargé de proposer la contribution.
-      ...(cases.has(`${c.x},${c.y}`) ? { description: LIBELLES[c.t] || c.t } : { state: 'libre' }),
-      path: 'contributions/{x},{y}.json',
+      cell: { x, y },
+      name: `case ${x},${y}`,
+      terrain: c?.t || 'ocean',
+      scope: 'cell',
+      base: `contributions/case-${x}-${y}`,
     }));
   }
-  hintEl.textContent = `case (${c.x}, ${c.y}) — ${LIBELLES[c.t] || c.t}`;
-  rendre();
+  hintEl.textContent = `case (${x}, ${y}) — ${LIBELLES[c?.t] || 'océan libre'}`;
 }
 
-canvas.addEventListener('mousemove', (evt) => {
-  const cell = caseDepuisEvent(evt);
+worldEl.addEventListener('click', (evt) => {
+  const cell = evt.target.closest('.cell');
   if (!cell) return;
-  if (!survol || survol.x !== cell.x || survol.y !== cell.y) {
-    survol = cell;
-    rendre();
-  }
+  selectionne(+cell.dataset.x, +cell.dataset.y);
 });
 
-canvas.addEventListener('mouseleave', () => {
-  survol = null;
-  rendre();
-});
-
-canvas.addEventListener('click', (evt) => {
-  const cell = caseDepuisEvent(evt);
+worldEl.addEventListener('mouseover', (evt) => {
+  const cell = evt.target.closest('.cell');
   if (!cell) return;
-  const c = cases.get(`${cell.x},${cell.y}`);
-  const interactions = Array.isArray(c?.interactions) ? c.interactions : [];
-  const panneau = interactions.find((i) => i.do === 'openPanel');
-  const onde = interactions.find((i) => i.do === 'ripple');
-  interactionEl.hidden = !panneau;
-  interactionEl.textContent = panneau?.text || '';
-  if (onde || panneau) {
-    ondes.push({ x: cell.x, y: cell.y, debut: performance.now() });
-    rendre();
-  }
-  selectionne(cell);
+  hintEl.textContent = `case (${cell.dataset.x}, ${cell.dataset.y}) — ${LIBELLES[cases.get(`${cell.dataset.x},${cell.dataset.y}`)?.t] || 'océan libre'}`;
 });
 
-// animation : 4 images par seconde suffisent pour l'écume et les palmes
-setInterval(() => {
-  if (document.hidden) return;                  // on ne peint pas un onglet invisible
-  frame = (frame + 1) % 4;
-  if (monde) rendre();
-}, 250);
-
-charge().catch((err) => {
+// --- démarrage --------------------------------------------------------------
+Promise.all([
+  fetch('world.json', { cache: 'no-store' }).then((r) => r.json()),
+  fetch('contributions/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+]).then(([data, contribs]) => {
+  monde = data;
+  cases = new Map();
+  (data.cells || []).forEach((c) => cases.set(`${c.x},${c.y}`, { ...c, t: c.t || 'ocean' }));
+  contributions = Array.isArray(contribs) ? contribs : [];
+  construitGrille();
+  injecteContributions();
+  afficheStats();
+}).catch((err) => {
   hintEl.textContent = `Monde indisponible : ${err.message}`;
 });

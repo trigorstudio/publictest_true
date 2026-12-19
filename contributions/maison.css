@@ -1,0 +1,11 @@
+/* Une petite maison pixel sur sa case. */
+.maison { position: relative; width: 100%; height: 100%; }
+.maison .toit {
+  position: absolute; left: 10%; top: 12%; width: 80%; height: 34%;
+  background: #c1502e; box-shadow: inset 0 -3px 0 #8f3520;
+}
+.maison .mur {
+  position: absolute; left: 18%; top: 46%; width: 64%; height: 44%;
+  background: #f4efe3; box-shadow: inset 0 -3px 0 #d8cdb8, inset 6px 0 0 #ffffff55;
+}
+.maison:hover .toit { filter: brightness(1.15); }

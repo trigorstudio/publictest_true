@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Archipel Commun · poster pixel art contributif</title>
-<meta name="description" content="Un poster pixel art d'archipel où chacun ajoute sa case. Contributions vérifiées par le protocole TRUE.">
+<meta name="description" content="Un poster pixel art où chaque case est un élément HTML. N'importe qui ajoute ce qu'il veut en HTML/CSS, vérifié par TRUE.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,22 +13,24 @@
     <span class="flag">TRUE</span>
     <h1>Archipel Commun</h1>
   </div>
-  <p class="tagline">Un poster pixel art en grille 2D. Chacun ajoute une case — océan, île, récif,
-    ou autre. Les contributions passent par le protocole <strong>TRUE</strong> avant d'être fusionnées.</p>
+  <p class="tagline">Chaque case est un élément HTML. N'importe qui peut y ajouter ce qu'il veut —
+    un arbre, un phare, un papillon qui traverse toute la carte — avec sa clé OpenRouter.
+    Le protocole <strong>TRUE</strong> vérifie avant de fusionner.</p>
   <div class="stats" id="stats"></div>
 </header>
 
 <main>
-  <div class="stage">
-    <canvas id="world" aria-label="Grille de l'archipel. Cliquez une case pour la voir."></canvas>
-    <div class="hint" id="hint">Cliquez une case pour la découvrir ou contribuer.</div>
+  <div class="stage" id="stage">
+    <div class="world" id="world"></div>
+    <div class="contribs" id="contribs"></div>
+    <div class="hint" id="hint">Survolez ou cliquez une case.</div>
   </div>
 
-  <aside class="panel" id="panel" aria-live="polite">
-    <div class="panel-empty" id="panel-empty">
-      <h2>Aucune case sélectionnée</h2>
-      <p>Cliquez une case de la grille. Les cases d'océan sont libres : c'est là qu'on peut
-        ajouter une île, un récif, une épave.</p>
+  <aside class="panel" aria-live="polite">
+    <div id="panel-empty">
+      <h2>Une case à la fois</h2>
+      <p>Chaque case est un carré HTML. Les contributions vivent par-dessus, en HTML et CSS
+        libres : elles peuvent tenir sur une case ou se promener sur toute la carte.</p>
       <div class="legend">
         <span><i style="background:#2f6f9e"></i>océan</span>
         <span><i style="background:#e3d3a0"></i>sable</span>
@@ -37,16 +39,15 @@
       </div>
     </div>
 
-    <div class="panel-content" id="panel-content" hidden>
+    <div id="panel-content" hidden>
       <h2 id="cell-title">—</h2>
       <dl id="cell-facts"></dl>
-      <p class="cell-note" id="cell-note"></p>
-      <p class="cell-interaction" id="cell-interaction" hidden></p>
-
-      <h3>Contribuer à cette case</h3>
-      <p class="muted">Votre agent IA propose une contribution ; TRUE la vérifie avant de créer
-        la pull request. Vous payez la vérification avec votre propre clé OpenRouter.</p>
-      <true-connect repo="trigorstudio/publictest_true" policy="archipel"></true-connect>
+      <div id="cell-contribs"></div>
+      <h3>Ajouter quelque chose ici</h3>
+      <p class="muted">Décrivez ce que vous voulez. TRUE écrit le HTML/CSS, le vérifie, ouvre la
+        pull request et la fusionne si c'est bon. Vous payez la vérification avec votre clé
+        OpenRouter.</p>
+      <true-connect repo="trigorstudio/publictest_true" policy="archipel-css"></true-connect>
       <p class="muted small">Le bouton ouvre une fenêtre hébergée par TRUE : cette page ne voit
         jamais votre clé.</p>
     </div>
@@ -54,10 +55,12 @@
 </main>
 
 <footer>
-  <p>Contributions : <code>contributions/&lt;case&gt;.json</code> — la règle du monde est dans
-    <a href="true.md"><code>true.md</code></a>. On ajoute, on ne supprime pas.</p>
-  <p class="muted small">Rendu 100 % procédural, aucune image. <a href="https://github.com/trigorstudio/publictest_true">Dépôt</a>
-    · <a href="https://github.com/trigorstudio/true">Protocole TRUE</a></p>
+  <p>Contributions : <code>contributions/&lt;nom&gt;.html</code> + <code>.css</code> +
+    <code>.json</code> — la règle est dans <a href="true.md"><code>true.md</code></a>.
+    On ajoute, on ne supprime pas.</p>
+  <p class="muted small">Aucune image : tout est HTML et CSS.
+    <a href="https://github.com/trigorstudio/publictest_true">Dépôt</a> ·
+    <a href="https://github.com/trigorstudio/true">Protocole TRUE</a></p>
 </footer>
 
 <script async src="https://true-lemon.vercel.app/connect.js"></script>

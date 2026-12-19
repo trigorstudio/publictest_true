@@ -231,24 +231,6 @@
    "t": "sable"
   },
   {
-   "x": 30,
-   "y": 6,
-   "t": "sable",
-   "note": "Une barque échouée sur le sable, coque inclinée, avec un coffre entrouvert qui laisse deviner un reflet doré.",
-   "interactions": [
-    {
-     "on": "click",
-     "do": "openPanel",
-     "text": "La barque a été poussée par la marée haute. Le coffre est entrouvert : à l'intérieur, quelques coquillages, une carte délavée et une clé de laiton."
-    },
-    {
-     "on": "hover",
-     "do": "glow"
-    }
-   ],
-   "by": "contributeur-web"
-  },
-  {
    "x": 31,
    "y": 6,
    "t": "sable"
@@ -377,37 +359,14 @@
   {
    "x": 32,
    "y": 8,
-   "t": "ile",
-   "note": "Une petite maison à papillons posée sur l'île : un papillon part explorer toute la carte puis revient s'y poser de temps en temps.",
-   "interactions": [
-    {
-     "on": "hover",
-     "do": "sway"
-    },
-    {
-     "on": "click",
-     "do": "openPanel",
-     "text": "Maison à papillons : ouvre l'observatoire pour suivre le papillon qui vole d'île en île et revient ici se reposer."
-    }
-   ],
-   "by": "contributeur-web"
+   "t": "ile"
   },
   {
    "x": 33,
    "y": 8,
    "t": "sable",
-   "d": [
-    "maison",
-    "papillon"
-   ],
-   "note": "Une maison paisible avec un papillon qui vole autour, évoquant la douceur de l'archipel.",
-   "interactions": [
-    {
-     "on": "hover",
-     "do": "sway"
-    }
-   ],
-   "by": "contributeur-web"
+   "occupied": true,
+   "by": "maison"
   },
   {
    "x": 6,
@@ -527,21 +486,6 @@
    "x": 9,
    "y": 12,
    "t": "recif"
-  },
-  {
-   "x": 20,
-   "y": 12,
-   "t": "ile",
-   "v": "palmier",
-   "note": "Un ilot de plus au large, pour tester le flux complet.",
-   "interactions": [
-    {
-     "on": "click",
-     "do": "openPanel",
-     "text": "Ici, un test de bout en bout."
-    }
-   ],
-   "by": "hermes"
   },
   {
    "x": 13,
@@ -886,25 +830,6 @@
    "t": "sable"
   },
   {
-   "x": 10,
-   "y": 20,
-   "t": "recif",
-   "v": "rocher",
-   "note": "Un petit phare posé sur un rocher au bord du récif : sa lumière clignote doucement la nuit pour accueillir les visiteurs de l'archipel.",
-   "interactions": [
-    {
-     "on": "idle",
-     "do": "blink"
-    },
-    {
-     "on": "click",
-     "do": "openPanel",
-     "text": "Bienvenue sur l'archipel ! Le phare veille sur les îles et guide les voyageurs. Repose-toi un instant, la marée monte doucement."
-    }
-   ],
-   "by": "contributeur-web"
-  },
-  {
    "x": 35,
    "y": 20,
    "t": "sable"
@@ -944,26 +869,11 @@
    "x": 36,
    "y": 22,
    "t": "sable"
-  },
-  {
-   "x": 0,
-   "y": 23,
-   "t": "recif",
-   "note": "Recif pose au coin sud-ouest pour valider le flux GitHub App.",
-   "interactions": [
-    {
-     "on": "idle",
-     "do": "blink",
-     "text": "Balise de test."
-    }
-   ],
-   "by": "hermes-test-app"
   }
  ],
- "assembledAt": "2026-12-19T18:47:00.740Z",
+ "assembledAt": "2026-12-19T18:56:29.071Z",
  "contributions": {
-  "total": 6,
-  "appliquees": 6,
+  "total": 2,
   "ignorees": []
  }
 }
