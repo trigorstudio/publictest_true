@@ -1,0 +1,129 @@
+/* ciel-etoile */
+/* Fond nuit : couvre toute la carte, sans jamais déborder */
+.ciel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(140% 105% at 50% 115%, #1b2b57 0%, #0a1226 45%, #03060e 100%);
+}
+
+/* Nébuleuse très floue qui respire lentement */
+.ciel__brume {
+  position: absolute;
+  inset: -25%;
+  background-image:
+    radial-gradient(45% 35% at 30% 40%, rgba(96,140,255,.16), transparent 70%),
+    radial-gradient(40% 30% at 76% 66%, rgba(150,96,224,.13), transparent 70%);
+  filter: blur(3px);
+  animation: brume 42s ease-in-out infinite alternate;
+}
+
+/* Chaque couche = une trame de points répétée, avec sa propre dérive */
+.ciel__couche {
+  position: absolute;
+  inset: -12%;
+  background-repeat: repeat;
+  will-change: transform, opacity;
+}
+
+.ciel__couche--lointaine {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.75) .9px, transparent 1.3px),
+    radial-gradient(circle at 50% 50%, rgba(170,200,255,.55) .7px, transparent 1.1px);
+  background-size: 92px 92px, 61px 61px;
+  background-position: 13px 27px, 41px 8px;
+  animation: derive-lente 95s ease-in-out infinite alternate;
+}
+
+.ciel__couche--moyenne {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.9) 1.1px, transparent 1.6px),
+    radial-gradient(circle at 50% 50%, rgba(200,220,255,.65) .8px, transparent 1.3px);
+  background-size: 137px 137px, 89px 89px;
+  background-position: 52px 71px, 9px 44px;
+  animation: derive-moyenne 72s ease-in-out infinite alternate,
+             pulse-doux 9s ease-in-out infinite;
+}
+
+.ciel__couche--proche {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.95) 1.4px, transparent 2px),
+    radial-gradient(circle at 50% 50%, rgba(212,232,255,.8) 1px, transparent 1.6px);
+  background-size: 211px 211px, 163px 163px;
+  background-position: 96px 24px, 30px 122px;
+  animation: derive-proche 56s ease-in-out infinite alternate,
+             pulse-doux 6.5s ease-in-out infinite;
+}
+
+/* Étoiles isolées qui scintillent */
+.ciel__scintille {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(200,225,255,.85);
+  animation: scintille 4.5s ease-in-out infinite;
+}
+
+.ciel__scintille--1 { top: 16%; left: 24%; width: 3px; height: 3px; animation-delay: 0s; }
+.ciel__scintille--2 { top: 32%; left: 68%; width: 2px; height: 2px; animation-delay: 1.2s; animation-duration: 5.5s; }
+.ciel__scintille--3 { top: 58%; left: 12%; width: 2.5px; height: 2.5px; animation-delay: 2.4s; animation-duration: 3.8s; }
+.ciel__scintille--4 { top: 74%; left: 82%; width: 3px; height: 3px; animation-delay: .6s; animation-duration: 6s; }
+.ciel__scintille--5 { top: 44%; left: 46%; width: 2px; height: 2px; animation-delay: 3s; animation-duration: 5s; }
+.ciel__scintille--6 { top: 86%; left: 38%; width: 2.5px; height: 2.5px; animation-delay: 1.8s; animation-duration: 4.2s; }
+
+/* Traînée d'étoile filante, rare et discrète */
+.ciel__filante {
+  position: absolute;
+  top: 14%;
+  left: -10%;
+  width: 90px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.9));
+  filter: drop-shadow(0 0 4px rgba(180,210,255,.8));
+  opacity: 0;
+  animation: filante 15s linear infinite;
+  animation-delay: 5s;
+}
+
+@keyframes derive-lente {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-10px, 7px, 0); }
+}
+
+@keyframes derive-moyenne {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(14px, -9px, 0); }
+}
+
+@keyframes derive-proche {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-18px, -12px, 0); }
+}
+
+@keyframes pulse-doux {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .72; }
+}
+
+@keyframes scintille {
+  0%, 100% { opacity: .25; transform: scale(.7); }
+  50%      { opacity: 1;   transform: scale(1.25); }
+}
+
+@keyframes brume {
+  from { transform: translate3d(-2%, 0, 0) scale(1); }
+  to   { transform: translate3d(2%, -1%, 0) scale(1.05); }
+}
+
+@keyframes filante {
+  0%        { opacity: 0; transform: translate3d(0, 0, 0) rotate(14deg); }
+  4%        { opacity: .9; }
+  14%       { opacity: .9; }
+  20%, 100% { opacity: 0; transform: translate3d(620%, 155%, 0) rotate(14deg); }
+}
