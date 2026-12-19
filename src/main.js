@@ -65,10 +65,18 @@ function scopedCss(css, prefixe) {
   return sortie;
 }
 
-fetch('contributions/index.json', { cache: 'no-store' })
+// Les contributions de l'ancien monde (grille) sont masquées : la page repart de zéro.
+// Rien n'est supprimé du dépôt, il suffit de retirer un nom de cette liste pour le revoir.
+fetch('contributions/masquees.json', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : []))
-  .then((liste) => {
-    const contributions = Array.isArray(liste) ? liste : [];
+  .catch(() => [])
+  .then((masquees) => Promise.all([
+    fetch('contributions/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])),
+    masquees || [],
+  ]))
+  .then(([liste, masquees]) => {
+    const tous = Array.isArray(liste) ? liste : [];
+    const contributions = tous.filter((c) => !masquees.includes(c.slug));
     contributions.forEach((c) => {
       const id = `contrib-${c.slug.replace(/[^a-z0-9-]/gi, '-').toLowerCase()}`;
       const style = document.createElement('style');
