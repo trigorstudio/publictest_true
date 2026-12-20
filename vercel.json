@@ -2,5 +2,10 @@
   "buildCommand": "node tools/assemble.mjs",
   "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "git": {
+    "deploymentEnabled": {
+      "true/*": false
+    }
+  }
 }
