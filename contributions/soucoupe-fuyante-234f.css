@@ -1,0 +1,77 @@
+/* soucoupe fuyante */
+.ufo-scene{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;cursor:crosshair;
+  background:radial-gradient(circle at 28% 18%,#1c2c50 0%,#080d1c 55%,#03040a 100%);}
+
+/* ciel étoilé */
+.ufo-stars{position:absolute;inset:0;animation:twinkle 4s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 68% 14%,#cfe6ff,transparent),
+    radial-gradient(2px 2px at 84% 38%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 24% 62%,#a9d4ff,transparent),
+    radial-gradient(1.5px 1.5px at 52% 78%,#fff,transparent),
+    radial-gradient(2px 2px at 92% 72%,#d8f0ff,transparent),
+    radial-gradient(1.5px 1.5px at 38% 8%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 6% 84%,#bcdcff,transparent);}
+
+/* support flottant : la soucoupe oscille doucement */
+.ufo-wrap{position:absolute;left:50%;top:46%;width:0;height:0;
+  animation:float 3.6s ease-in-out infinite;}
+
+.ufo{position:absolute;left:0;top:0;width:140px;height:86px;
+  transform:translate(-50%,-50%);}
+
+/* halo */
+.ufo-glow{position:absolute;left:50%;top:44%;width:230px;height:230px;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(90,220,255,.30),rgba(90,220,255,0) 65%);
+  animation:pulse 2.6s ease-in-out infinite;}
+
+/* faisceau tracteur */
+.ufo-beam{position:absolute;left:50%;top:56px;width:96px;height:78px;
+  transform:translateX(-50%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,rgba(120,255,230,.55),rgba(120,255,230,0));
+  animation:beam 1.8s ease-in-out infinite;}
+
+/* coque */
+.ufo-body{position:absolute;left:0;top:30px;width:140px;height:44px;border-radius:50%;
+  background:linear-gradient(180deg,#c3d0e2 0%,#7a8ba6 38%,#2d3950 100%);
+  box-shadow:0 0 14px rgba(90,220,255,.55),inset 0 -6px 12px rgba(0,0,0,.55);}
+
+/* cockpit */
+.ufo-dome{position:absolute;left:50%;top:8px;width:56px;height:34px;
+  transform:translateX(-50%);border-radius:28px 28px 8px 8px;
+  background:linear-gradient(160deg,rgba(190,245,255,.95),rgba(60,140,220,.6) 60%,rgba(20,60,120,.4));
+  box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),0 0 10px rgba(120,230,255,.6);}
+.ufo-dome::after{content:"";position:absolute;left:10px;top:6px;width:14px;height:9px;
+  border-radius:50%;background:rgba(255,255,255,.85);filter:blur(1px);}
+
+/* lumières clignotantes */
+.ufo-lights{position:absolute;inset:0;}
+.ufo-lights i{position:absolute;top:58px;width:7px;height:7px;border-radius:50%;
+  background:#9ff8ff;box-shadow:0 0 8px #4fe8ff,0 0 16px #2bb8ff;
+  animation:blink 1.2s ease-in-out infinite;}
+.ufo-lights i:nth-child(1){left:24px;animation-delay:0s}
+.ufo-lights i:nth-child(2){left:46px;animation-delay:.15s}
+.ufo-lights i:nth-child(3){left:50%;margin-left:-3px;animation-delay:.3s}
+.ufo-lights i:nth-child(4){right:46px;animation-delay:.45s}
+.ufo-lights i:nth-child(5){right:24px;animation-delay:.6s}
+
+/* esquive : la souris entre sur la carte -> la soucoupe file de côté */
+.ufo-scene:hover .ufo{animation:dodge 1.6s ease-in-out infinite;}
+.ufo-scene:hover .ufo-beam{animation-duration:.5s;}
+
+@keyframes float{0%,100%{transform:translateY(-9px)}50%{transform:translateY(9px)}}
+@keyframes twinkle{0%{opacity:.45}100%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}
+  50%{opacity:.95;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes beam{0%,100%{opacity:.2}50%{opacity:.55}}
+@keyframes dodge{
+  0%{transform:translate(-50%,-50%) rotate(0)}
+  14%{transform:translate(calc(-50% + 74px),calc(-50% - 46px)) rotate(13deg)}
+  36%{transform:translate(calc(-50% + 58px),calc(-50% - 22px)) rotate(8deg)}
+  56%{transform:translate(calc(-50% - 68px),calc(-50% - 56px)) rotate(-12deg)}
+  80%{transform:translate(calc(-50% - 42px),calc(-50% - 24px)) rotate(-6deg)}
+  100%{transform:translate(-50%,-50%) rotate(0)}
+}
