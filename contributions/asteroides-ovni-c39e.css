@@ -1,0 +1,58 @@
+/* asteroides-ovni */
+/* asteroides-ovni */
+.pa-scene{position:absolute;inset:0;width:100%;height:100%;background:transparent;pointer-events:none;overflow:hidden;font-size:0}
+
+/* --- Astéroïdes cliquables (case à cocher + label) --- */
+.pa-rock{position:absolute;width:46px;height:42px;pointer-events:none}
+.pa-rock__toggle{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.pa-rock__body{position:absolute;inset:0;pointer-events:auto;cursor:pointer;border-radius:46% 54% 58% 42%/55% 44% 56% 45%;background:radial-gradient(circle at 34% 28%,#aab3c6,#666e82 58%,#3b4050);box-shadow:inset -6px -7px 10px rgba(0,0,0,.5),inset 5px 5px 8px rgba(255,255,255,.16),0 0 14px rgba(120,150,230,.2);animation:pa-drift 12s ease-in-out infinite}
+.pa-rock__body::after{content:'';position:absolute;left:20%;top:26%;width:9px;height:8px;border-radius:50%;background:rgba(18,20,28,.5);box-shadow:15px 9px 0 -2px rgba(18,20,28,.45),1px 17px 0 -3px rgba(18,20,28,.35)}
+.pa-rock__toggle:checked + .pa-rock__body{animation:pa-boom .6s ease-out forwards;pointer-events:none;cursor:default}
+
+.pa-rock--1{left:11%;top:24%}
+.pa-rock--2{left:34%;top:12%;width:34px;height:31px}
+.pa-rock--2 .pa-rock__body{animation-delay:-4s;animation-duration:9.5s}
+.pa-rock--3{left:53%;top:41%;width:52px;height:47px}
+.pa-rock--3 .pa-rock__body{animation-delay:-7s}
+.pa-rock--4{left:79%;top:31%;width:38px;height:35px}
+.pa-rock--4 .pa-rock__body{animation-delay:-2s;animation-duration:14s}
+.pa-rock--5{left:21%;top:63%;width:30px;height:27px}
+.pa-rock--5 .pa-rock__body{animation-delay:-6s;animation-duration:10s}
+
+@keyframes pa-drift{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(7px,-8px) rotate(12deg)}66%{transform:translate(-6px,6px) rotate(-10deg)}}
+@keyframes pa-boom{
+  0%{transform:scale(1);opacity:1;filter:brightness(1)}
+  22%{transform:scale(1.3) rotate(10deg);filter:brightness(2.6);box-shadow:0 0 30px 10px rgba(255,226,150,.9)}
+  100%{transform:scale(.2) rotate(-40deg);opacity:0;filter:brightness(3)}
+}
+
+/* --- Ovni qui patrouille, tire et esquive la souris --- */
+.pa-ufo{position:absolute;left:64%;top:13%;width:56px;height:34px;pointer-events:none;animation:pa-ufo-patrol 14s ease-in-out infinite}
+.pa-ufo__halo{position:absolute;inset:-24px;border-radius:50%;pointer-events:auto}
+.pa-ufo:hover{animation:pa-ufo-dodge 1.2s ease-in-out infinite}
+.pa-ufo__dome{position:absolute;left:50%;top:0;width:26px;height:16px;transform:translateX(-50%);border-radius:26px 26px 0 0;background:linear-gradient(180deg,rgba(196,238,255,.95),rgba(90,180,255,.55));box-shadow:0 0 10px rgba(140,220,255,.65)}
+.pa-ufo__saucer{position:absolute;left:0;top:12px;width:56px;height:16px;border-radius:50%;background:linear-gradient(180deg,#d3dae9,#7d86a0 58%,#4b5266);box-shadow:inset 0 2px 4px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.45)}
+.pa-ufo__saucer::after{content:'';position:absolute;left:6px;top:6px;width:5px;height:5px;border-radius:50%;background:#ffd76a;box-shadow:10px 0 0 #7ff0c0,20px 0 0 #ff9ad2,30px 0 0 #8fd0ff,40px 0 0 #ffd76a;animation:pa-lights 1.6s steps(1) infinite}
+.pa-ufo__beam{position:absolute;left:50%;top:22px;width:3px;height:14px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(180deg,#eaffd0,#7dff9a);box-shadow:0 0 8px #7dff9a;opacity:0;animation:pa-shoot 2.2s linear infinite}
+
+@keyframes pa-lights{0%{opacity:.5}25%{opacity:1}50%{opacity:.35}75%{opacity:1}100%{opacity:.5}}
+@keyframes pa-shoot{
+  0%,70%{opacity:0;transform:translateY(0) scaleY(.4)}
+  72%{opacity:1;transform:translateY(0) scaleY(1)}
+  96%{opacity:1;transform:translateY(66px) scaleY(1.4)}
+  100%{opacity:0;transform:translateY(74px) scaleY(.5)}
+}
+@keyframes pa-ufo-patrol{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(-72px,10px)}
+  50%{transform:translate(-128px,-14px)}
+  75%{transform:translate(-58px,16px)}
+  100%{transform:translate(0,0)}
+}
+@keyframes pa-ufo-dodge{
+  0%{transform:translate(0,0) rotate(0deg)}
+  20%{transform:translate(48px,-26px) rotate(12deg)}
+  45%{transform:translate(-42px,26px) rotate(-14deg)}
+  70%{transform:translate(58px,18px) rotate(9deg)}
+  100%{transform:translate(0,0) rotate(0deg)}
+}
