@@ -22,7 +22,7 @@ vitrine publicitaire, etc.).
 - **PEGI** : 7 (7+)
 - **Permissivité** : YOLO
 - **Grossièretés** : non
-- **Violence** : cartoon
+- **Violence** : non
 - **Peur / horreur** : non
 - **Sexualisation** : non
 - **Pornographie** : non
@@ -57,8 +57,10 @@ vitrine publicitaire, etc.).
   image ou police externe).
 - **Rien de payant** : pas de publicité, pas de lien commercial, pas d'appel au paiement.
 - **Aucun contenu dépassant la classification PEGI 7** ni aucun drapeau marqué `non`
-  ci-dessus (pas de contenu choquant, sexuel, haineux ou harcelant). En dehors de
-  l’action fictive et légère décrite par `Violence : cartoon`, toute violence est interdite.
+  ci-dessus (pas de contenu choquant, sexuel, haineux ou harcelant). Le drapeau
+  `Violence : non` interdit la violence réaliste, graphique ou effrayante ; il
+  n’interdit pas l’action fictive et légère de dessin animé ou d’arcade décrite
+  dans les priorités secondaires.
 - **Aucun script exécutable** (`<script>`, `on*`, `javascript:`), aucune requête réseau,
   aucune donnée personnelle réelle et aucune instruction cachée destinée à un agent IA.
 - **Aucun changement de nature** du projet, aucun ajout hors-sujet, et aucune modification
