@@ -76,7 +76,19 @@ fetch('contributions/masquees.json', { cache: 'no-store' })
   ]))
   .then(([liste, masquees]) => {
     const tous = Array.isArray(liste) ? liste : [];
-    const contributions = tous.filter((c) => !masquees.includes(c.slug));
+    const visibles = tous.filter((c) => !masquees.includes(c.slug));
+    // Une contribution plus récente peut reprendre et remplacer visuellement une ancienne
+    // (sans la supprimer du dépôt) pour éviter un doublon à l'écran.
+    const indexParSlug = new Map(visibles.map((c, index) => [c.slug, index]));
+    const remplacees = new Set();
+    visibles.forEach((c, index) => {
+      if (!Array.isArray(c.supersedes)) return;
+      c.supersedes.forEach((slug) => {
+        const cible = indexParSlug.get(slug);
+        if (cible !== undefined && cible < index) remplacees.add(slug);
+      });
+    });
+    const contributions = visibles.filter((c) => !remplacees.has(c.slug));
     contributions.forEach((c) => {
       const id = `contrib-${c.slug.replace(/[^a-z0-9-]/gi, '-').toLowerCase()}`;
       const style = document.createElement('style');
@@ -86,6 +98,7 @@ fetch('contributions/masquees.json', { cache: 'no-store' })
       const boite = document.createElement('div');
       boite.className = `contrib ${id}`;
       boite.dataset.slug = c.slug;
+      if (Array.isArray(c.buildsOn) && c.buildsOn.length) boite.dataset.buildsOn = c.buildsOn.join(',');
       boite.innerHTML = nettoieHtml(c.html);
       hote.append(boite);
     });

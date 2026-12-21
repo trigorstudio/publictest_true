@@ -34,6 +34,9 @@ for (const slug of [...slugs].sort()) {
   // Un décor qui se dimensionne en vw/vh ou se fixe à l'écran occupe tout : il est « monde ».
   const pleinEcran = /100vw|100vh|position\s*:\s*fixed/i.test(css || '');
   const scope = (meta.scope === 'world' || pleinEcran) ? 'world' : 'cell';
+  const normaliseSlugs = (v) => (Array.isArray(v) ? [...new Set(v.map((s) => String(s || '').trim()).filter(Boolean))] : []);
+  const buildsOn = normaliseSlugs(meta.buildsOn);
+  const supersedes = normaliseSlugs(meta.supersedes);
 
   contributions.push({
     slug,
@@ -41,6 +44,9 @@ for (const slug of [...slugs].sort()) {
     createdAt: meta.createdAt || '',
     cell: position,
     scope,
+    ...(meta.note ? { note: String(meta.note) } : {}),
+    ...(buildsOn.length ? { buildsOn } : {}),
+    ...(supersedes.length ? { supersedes } : {}),
     html: html || '',
     css: css || '',
   });
