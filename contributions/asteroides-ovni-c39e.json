@@ -1,0 +1,10 @@
+{
+  "name": "asteroides-ovni",
+  "createdAt": "2026-12-21T17:47:58.287Z",
+  "scope": "cell",
+  "author": "contributeur-web",
+  "note": "asteroides a détruire en cliquant dessus, et un ovni qui leur tire dessus pour les péter aussi, l'vni esquive ma souris",
+  "buildsOn": [
+    "ciel-etoile-34e8"
+  ]
+}
