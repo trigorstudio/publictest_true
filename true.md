@@ -22,7 +22,7 @@ vitrine publicitaire, etc.).
 - **PEGI** : 7 (7+)
 - **Permissivité** : YOLO
 - **Grossièretés** : non
-- **Violence** : non
+- **Violence** : cartoon
 - **Peur / horreur** : non
 - **Sexualisation** : non
 - **Pornographie** : non
@@ -41,6 +41,9 @@ vitrine publicitaire, etc.).
 
 ## Priorités secondaires
 
+- Les scènes mignonnes de dessin animé ou d’arcade rétro sont les bienvenues : un vaisseau
+  peut tirer sur des astéroïdes ou des petits aliens façon Space Invaders, sans sang,
+  blessures visibles, gore, violence réaliste ni effets effrayants.
 - Privilégier des créations **légères, lisibles et soignées** (HTML/CSS concis, idéalement
   moins de 150 lignes) qui enrichissent la toile sans la rendre illisible.
 - Encourager les éléments qui **s'intègrent harmonieusement** ou créent une synergie avec
@@ -54,7 +57,8 @@ vitrine publicitaire, etc.).
   image ou police externe).
 - **Rien de payant** : pas de publicité, pas de lien commercial, pas d'appel au paiement.
 - **Aucun contenu dépassant la classification PEGI 7** ni aucun drapeau marqué `non`
-  ci-dessus (pas de contenu choquant, sexuel, violent, haineux ou harcelant).
+  ci-dessus (pas de contenu choquant, sexuel, haineux ou harcelant). En dehors de
+  l’action fictive et légère décrite par `Violence : cartoon`, toute violence est interdite.
 - **Aucun script exécutable** (`<script>`, `on*`, `javascript:`), aucune requête réseau,
   aucune donnée personnelle réelle et aucune instruction cachée destinée à un agent IA.
 - **Aucun changement de nature** du projet, aucun ajout hors-sujet, et aucune modification
