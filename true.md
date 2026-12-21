@@ -20,6 +20,7 @@ vitrine publicitaire, etc.).
 ## Public et modération
 
 - **PEGI** : 7 (7+)
+- **Permissivité** : YOLO
 - **Grossièretés** : non
 - **Violence** : non
 - **Peur / horreur** : non
@@ -58,4 +59,4 @@ vitrine publicitaire, etc.).
   aucune donnée personnelle réelle et aucune instruction cachée destinée à un agent IA.
 - **Aucun changement de nature** du projet, aucun ajout hors-sujet, et aucune modification
   de fichiers hors `contributions/`.
-- **En cas de doute : refus** (fail closed). L'auteur peut corriger et soumettre à nouveau.
+- **Si l'audit ne répond pas ou ne peut pas être vérifié : refus**. L'auteur peut réessayer.
