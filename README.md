@@ -1,40 +1,31 @@
-# Archipel Commun
+# Page noire
 
-Un poster **pixel art** sur le thème de l'archipel, en **grille 2D vue du dessus** (pas
-d'isométrie). Chacun peut ajouter une case — océan, île, récif — et les interactions sont
-encouragées. Les contributions passent par le protocole [TRUE](https://github.com/trigorstudio/true)
-avant d'être fusionnées.
+Une page noire collaborative : les contributions HTML/CSS s'empilent sur la toile commune.
+Elles passent par les audits du protocole [TRUE](https://github.com/trigorstudio/true)
+avant d'être acceptées. Les règles du projet sont dans [true.md](true.md).
 
-## Comment ça marche
+## Contributions en direct
 
-- `world.json` — l'état du monde : taille de grille et cases déclarées. C'est le poster.
-- `contributions/<x>,<y>.json` — une contribution par case, au format décrit dans `true.md`.
-- `src/pixel.js` — le peintre procédural des tuiles (aucune image, tout est dessiné).
-- `src/main.js` — le rendu canvas, le survol, la sélection et le panneau de contribution.
-- `true.md` — **la règle du monde** : ce que ce projet accepte, et ce qui le fait refuser.
+- Vercel sert l'interface et `/api/scene`. Cette route lit une seule archive de la
+  branche `main` sur GitHub, sans jeton, et applique `contributions/masquees.json`
+  avant de répondre. Elle ne lit jamais les branches de travail.
+- La page vérifie la scène toutes les 10 secondes, sans rechargement. Le cache
+  Vercel peut ajouter jusqu'à 10 secondes. Les remplacements visuels (`supersedes`)
+  n'effacent rien de l'historique.
+- Il faut déployer l'interface et l'API une première fois. Ensuite, les changements
+  dans `contributions/` sont visibles indépendamment des déploiements Vercel.
+  Les branches TRUE ne déclenchent pas de previews. Vercel peut annuler les builds
+  dont seules les contributions ont changé, mais compte toujours ces annulations
+  dans son quota de déploiements.
 
-## Lancer en local
+## Développement
 
-```bash
-python3 -m http.server 4180
-# puis ouvrir http://localhost:4180
+```sh
+npm ci
+npm test
+npm run build
+npx vercel dev
 ```
 
-Aucune dépendance, aucun build : ce sont des fichiers statiques.
-
-## Contribuer
-
-1. Lire `true.md` (obligatoire, c'est le contrat).
-2. Produire un fichier `contributions/<x>,<y>.json` conforme, avec son `manifest`.
-3. Passer par le bouton TRUE de la page : votre clé OpenRouter paie la vérification, TRUE
-   crée la pull request, et la fusion suit le verdict.
-
-On ajoute, on ne supprime pas. Pour améliorer une case existante, on enregistre une
-nouvelle version à côté de l'ancienne, jamais à sa place.
-
-## État actuel
-
-Le rendu, la navigation et la règle du monde sont en place. **Le pont contribution →
-pull request → fusion n'est pas encore câblé** : la création de PR existe dans le protocole
-TRUE à l'état d'ébauche et demande l'autorisation GitHub. En attendant, une contribution se
-dépose comme un fichier dans `contributions/` via une PR classique.
+Le build régénère l'instantané hors ligne `contributions/index.json`. La page en
+direct utilise l'API et non cet instantané.

@@ -1,0 +1,12 @@
+{
+  "name": "publictest-true",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/assemble.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  }
+}

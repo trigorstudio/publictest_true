@@ -65,44 +65,68 @@ function scopedCss(css, prefixe) {
   return sortie;
 }
 
-// Les contributions de l'ancien monde (grille) sont masquées : la page repart de zéro.
-// Rien n'est supprimé du dépôt, il suffit de retirer un nom de cette liste pour le revoir.
-fetch('contributions/masquees.json', { cache: 'no-store' })
-  .then((r) => (r.ok ? r.json() : []))
-  .catch(() => [])
-  .then((masquees) => Promise.all([
-    fetch('contributions/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : [])),
-    masquees || [],
-  ]))
-  .then(([liste, masquees]) => {
-    const tous = Array.isArray(liste) ? liste : [];
-    const visibles = tous.filter((c) => !masquees.includes(c.slug));
-    // Une contribution plus récente peut reprendre et remplacer visuellement une ancienne
-    // (sans la supprimer du dépôt) pour éviter un doublon à l'écran.
-    const indexParSlug = new Map(visibles.map((c, index) => [c.slug, index]));
-    const remplacees = new Set();
-    visibles.forEach((c, index) => {
-      if (!Array.isArray(c.supersedes)) return;
-      c.supersedes.forEach((slug) => {
-        const cible = indexParSlug.get(slug);
-        if (cible !== undefined && cible < index) remplacees.add(slug);
-      });
-    });
-    const contributions = visibles.filter((c) => !remplacees.has(c.slug));
-    contributions.forEach((c) => {
-      const id = `contrib-${c.slug.replace(/[^a-z0-9-]/gi, '-').toLowerCase()}`;
-      const style = document.createElement('style');
-      style.textContent = scopedCss(c.css, `.${id}`);
-      document.head.append(style);
+let rendues = new Map();
 
-      const boite = document.createElement('div');
-      boite.className = `contrib ${id}`;
-      boite.dataset.slug = c.slug;
-      if (Array.isArray(c.buildsOn) && c.buildsOn.length) boite.dataset.buildsOn = c.buildsOn.join(',');
-      boite.innerHTML = nettoieHtml(c.html);
-      hote.append(boite);
+function actualiseScene(visibles) {
+  // Une contribution plus récente peut en remplacer une ancienne sans la supprimer.
+  const indexParSlug = new Map(visibles.map((c, index) => [c.slug, index]));
+  const remplacees = new Set();
+  visibles.forEach((c, index) => {
+    if (!Array.isArray(c.supersedes)) return;
+    c.supersedes.forEach((slug) => {
+      const cible = indexParSlug.get(slug);
+      if (cible !== undefined && cible < index) remplacees.add(slug);
     });
-    // dès qu'il y a quelque chose, le titre s'efface
-    if (contributions.length) centre.classList.add('discret');
-  })
-  .catch(() => { /* page noire : rien à afficher */ });
+  });
+
+  const suivantes = new Map();
+  for (const c of visibles) {
+    if (remplacees.has(c.slug)) continue;
+    const contenu = JSON.stringify([c.html, c.css, c.buildsOn]);
+    const existante = rendues.get(c.slug);
+    if (existante?.contenu === contenu) {
+      suivantes.set(c.slug, existante);
+      continue;
+    }
+    const id = `contrib-${c.slug.replace(/[^a-z0-9-]/gi, '-').toLowerCase()}`;
+    const style = document.createElement('style');
+    style.textContent = scopedCss(c.css, `.${id}`);
+
+    const boite = document.createElement('div');
+    boite.className = `contrib ${id}`;
+    boite.dataset.slug = c.slug;
+    if (Array.isArray(c.buildsOn) && c.buildsOn.length) boite.dataset.buildsOn = c.buildsOn.join(',');
+    boite.innerHTML = nettoieHtml(c.html);
+    suivantes.set(c.slug, { boite, style, contenu });
+  }
+
+  for (const [slug, rendue] of rendues) {
+    if (rendue === suivantes.get(slug)) continue;
+    rendue.boite.remove();
+    rendue.style.remove();
+  }
+  let index = 0;
+  let stylePrecedent;
+  for (const rendue of suivantes.values()) {
+    const avant = hote.children[index++] || null;
+    if (avant !== rendue.boite) hote.insertBefore(rendue.boite, avant);
+    if (stylePrecedent) {
+      if (stylePrecedent.nextSibling !== rendue.style) stylePrecedent.after(rendue.style);
+    } else if (!rendue.style.isConnected) {
+      document.head.append(rendue.style);
+    }
+    stylePrecedent = rendue.style;
+  }
+  rendues = suivantes;
+  centre.classList.toggle('discret', suivantes.size > 0);
+}
+
+async function rafraichit() {
+  try {
+    const reponse = await fetch('/api/scene');
+    if (reponse.ok) actualiseScene(await reponse.json());
+  } catch { /* conserver la dernière scène valide */ }
+  setTimeout(rafraichit, 10_000);
+}
+
+rafraichit();
