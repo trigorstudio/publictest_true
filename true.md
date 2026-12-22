@@ -22,7 +22,7 @@ vitrine publicitaire, etc.).
 - **PEGI** : 7 (7+)
 - **Permissivité** : YOLO
 - **Grossièretés** : non
-- **Violence** : non
+- **Violence** : cartoon
 - **Peur / horreur** : non
 - **Sexualisation** : non
 - **Pornographie** : non
